@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אלגברה ליניארית א׳ — סיכום אינטראקטיבי להנדסה</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/assistant@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--ink:#0e1116;--bg:#12161d;--sur:#181e27;--sur2:#1f2733;--line:#2b3546;--line2:#3a4763;--txt:#e9eef6;--mut:#9aa8bd;--dim:#6b7a92;--amber:#f59e0b;--orange:#fb923c;--sky:#38bdf8;--lime:#a3e635;--mag:#e879f9;--vio:#a78bfa;--teal:#2dd4bf;--grn:#4ade80;--red:#f87171;--rose:#f472b6;--gold:#fbbf24;--acc:#fb923c;--acc-soft:rgba(251,146,60,.14);--top:64px;--grad:linear-gradient(135deg,var(--amber),var(--orange) 55%,var(--rose))}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Assistant',system-ui,sans-serif;font-size:16px;line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 92%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);z-index:-2;opacity:.3;pointer-events:none}
+.orb.a{width:540px;height:540px;background:radial-gradient(circle,#f59e0b,transparent 65%);top:-180px;left:-140px;animation:drift 26s ease-in-out infinite alternate}
+.orb.b{width:620px;height:620px;background:radial-gradient(circle,#7c3aed,transparent 65%);bottom:-260px;right:-200px;animation:drift 32s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.1)}}
+::-webkit-scrollbar{width:11px;height:8px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--amber),var(--orange));border-radius:8px;border:2.5px solid var(--ink)}::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--gold),var(--rose))}
+*{scrollbar-width:thin;scrollbar-color:var(--orange) var(--ink)}
+::selection{background:rgba(245,158,11,.35)}
+h1,h2,h3,h4{font-family:'Rubik',sans-serif}
+a{color:var(--sky);text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.mi,.md{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+.md{display:block;overflow-x:auto;overflow-y:hidden;padding:2px}
+.katex{font-size:1.05em}.katex-display{margin:.3em 0}
+.texfall{direction:ltr;unicode-bidi:isolate;font-family:monospace;font-size:.85em;color:var(--gold);word-break:break-all}
+.mathblock{background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(232,121,249,.05));border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+.iffrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:5px 2px;border-bottom:1px dashed var(--line)}.iffrow:last-child{border:none}
+.iffhe{font-weight:700;color:var(--gold);min-width:104px}.iffsym{color:var(--mag);font-weight:700}
+#topbar{position:fixed;top:0;right:0;left:0;height:var(--top);z-index:60;display:flex;align-items:center;gap:10px;padding:0 15px;background:rgba(14,17,22,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#topbar::after{content:"";position:absolute;bottom:-1px;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--amber),var(--mag),var(--sky),transparent);opacity:.7}
+.brand{display:flex;flex-direction:column;justify-content:center;color:var(--txt);flex-shrink:0;max-width:230px}
+.brand b{font-family:'Rubik';font-size:15.5px;font-weight:800;line-height:1.25;background:linear-gradient(120deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--mut);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{background:var(--sur);border:1px solid var(--line);border-radius:9px;width:34px;height:34px;display:grid;place-items:center;color:var(--mut);flex-shrink:0;transition:.15s}
+.icon-btn:hover{color:var(--gold);border-color:var(--amber)}
+.icon-btn svg{width:15px;height:15px}
+.tabs{display:flex;gap:4px;flex-shrink:0}
+.tab{padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mut);border:1px solid transparent;transition:.16s;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.tab svg{width:14px;height:14px}.tab:hover{color:var(--txt);background:var(--sur)}.tab.on{color:var(--gold);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4)}
+#burger{display:none;background:var(--sur);border:1px solid var(--line);border-radius:9px;width:38px;height:38px;align-items:center;justify-content:center;flex-shrink:0}
+.searchwrap{position:relative;flex:1;max-width:340px;margin-inline-start:auto}
+#search{width:100%;background:var(--sur);border:1px solid var(--line);border-radius:10px;padding:8px 36px 8px 12px;color:var(--txt);font-family:inherit;font-size:13.5px}
+#search:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.searchwrap>svg{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--dim);pointer-events:none}
+#results{position:absolute;top:calc(100% + 8px);right:0;left:0;background:var(--sur2);border:1px solid var(--line2);border-radius:12px;max-height:380px;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.55);display:none;z-index:70}
+#results.open{display:block}
+.sr-item{display:block;width:100%;text-align:right;background:none;border:none;border-bottom:1px solid var(--line);padding:9px 13px;font-size:12.8px;line-height:1.5}.sr-item:hover{background:rgba(245,158,11,.09)}
+.sr-item b{color:var(--gold);font-size:11.5px;display:block}.sr-item span{color:var(--mut)}.sr-empty{padding:14px;color:var(--mut);font-size:13.5px}
+.ringwrap{display:flex;align-items:center;gap:7px;flex-shrink:0}.ringwrap svg{width:40px;height:40px;transform:rotate(-90deg)}
+.tr{stroke:var(--line);fill:none;stroke-width:4}.pr{stroke:url(#rg);fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:94.2;stroke-dashoffset:94.2;transition:stroke-dashoffset .6s}
+#ringpct{font-family:'Rubik';font-weight:700;font-size:13px;color:var(--gold);min-width:36px}.ringwrap small{color:var(--dim);font-size:10.5px;display:block;line-height:1.1}
+#layout{display:flex;gap:22px;max-width:1460px;margin:0 auto;padding:calc(var(--top) + 20px) 20px 60px}
+#side{width:288px;flex-shrink:0;position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 36px);overflow-y:auto;background:rgba(24,30,39,.78);border:1px solid var(--line);border-radius:14px;padding:12px 10px 10px;backdrop-filter:blur(8px)}
+#side h3{font-size:11.5px;color:var(--dim);letter-spacing:.12em;padding:8px 10px;font-weight:600}
+.nav-it{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:none;border:1px solid transparent;border-radius:11px;padding:7px 10px;margin-bottom:3px;transition:.18s;position:relative;color:var(--txt)}
+.nav-it:hover{background:var(--sur2);border-color:var(--line)}
+.nav-it.on{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 16%,transparent),transparent);border-color:color-mix(in srgb,var(--tc) 45%,transparent)}
+.nav-it.on::before{content:"";position:absolute;right:-1px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--tc)}
+.nav-num{width:29px;height:29px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;font-family:'Rubik';font-weight:700;font-size:12.5px;background:color-mix(in srgb,var(--tc) 18%,var(--ink));color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 40%,transparent)}
+.nav-num svg{width:14px;height:14px}.nav-tx{flex:1;min-width:0}.nav-tx b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.nav-bar{height:3.5px;background:var(--ink);border-radius:3px;margin-top:5px;overflow:hidden}.nav-bar i{display:block;height:100%;width:0;background:var(--tc);transition:width .5s}
+.nav-done{font-size:10.5px;color:var(--dim);flex-shrink:0}
+.side-foot{border-top:1px solid var(--line);margin-top:10px;padding:12px 6px 4px;display:flex;flex-direction:column;gap:8px}
+.ghost-btn{background:var(--sur2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.8px;color:var(--mut);display:flex;align-items:center;gap:8px;justify-content:center;transition:.18s}
+.ghost-btn:hover{color:var(--txt);border-color:var(--line2)}.ghost-btn svg{width:15px;height:15px}
+#scrim{display:none;position:fixed;inset:0;background:rgba(5,8,12,.6);z-index:65}
+#view{flex:1;min-width:0}
+.hero{position:relative;border:1px solid var(--line);border-radius:20px;padding:40px 36px 34px;overflow:hidden;background:linear-gradient(160deg,rgba(245,158,11,.1),rgba(24,30,39,.6) 40%,rgba(124,58,237,.1))}
+.hero::before{content:"λ";position:absolute;left:-30px;top:-70px;font-family:'Rubik';font-size:290px;font-weight:800;color:rgba(245,158,11,.06);line-height:1;pointer-events:none}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.4);color:var(--gold);border-radius:99px;padding:4px 14px;font-size:12.8px;font-weight:600;margin-bottom:15px}
+.hero h1{font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.2;background:linear-gradient(120deg,#fff 20%,var(--gold) 55%,var(--orange));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.hero p{color:var(--mut);max-width:660px;font-size:15.5px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:9px;margin:19px 0 22px}
+.hstat{background:rgba(14,17,22,.6);border:1px solid var(--line);border-radius:11px;padding:7px 14px;font-size:12.8px;color:var(--mut)}.hstat b{color:var(--txt);font-family:'Rubik';font-size:16px;margin-left:5px}
+.cta-row{display:flex;gap:11px;flex-wrap:wrap}
+.btn-main{background:var(--grad);color:#1a1206;border:none;border-radius:12px;padding:12px 23px;font-family:'Rubik';font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:9px;box-shadow:0 8px 26px rgba(245,158,11,.3);transition:.2s}
+.btn-main:hover{transform:translateY(-2px)}.btn-main svg{width:16px;height:16px}
+.btn-sec{background:var(--sur2);border:1px solid var(--line2);color:var(--txt);border-radius:12px;padding:12px 19px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:9px;transition:.2s}
+.btn-sec:hover{border-color:var(--sky);color:var(--sky)}.btn-sec svg{width:15px;height:15px}
+.feat2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.feat{border-radius:16px;padding:21px 23px;border:1px solid var(--line);text-align:right;color:var(--txt);transition:.2s;display:block}
+.feat:hover{transform:translateY(-3px)}.feat h3{font-size:17px;margin-bottom:6px;display:flex;gap:9px;align-items:center}.feat h3 svg{width:18px;height:18px}
+.feat p{font-size:13px;color:var(--mut)}.feat .go{margin-top:11px;font-weight:700;font-size:12.8px;display:inline-flex;gap:6px;align-items:center}
+.feat.sheet{background:linear-gradient(140deg,rgba(232,121,249,.14),rgba(24,30,39,.7));border-color:rgba(232,121,249,.35)}.feat.sheet h3,.feat.sheet .go{color:var(--mag)}
+.feat.prac{background:linear-gradient(140deg,rgba(74,222,128,.12),rgba(24,30,39,.7));border-color:rgba(74,222,128,.35)}.feat.prac h3,.feat.prac .go{color:var(--grn)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}
+.how div{background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--mut)}
+.how b{display:flex;align-items:center;gap:8px;color:var(--txt);font-family:'Rubik';font-size:13.5px;margin-bottom:5px}
+.how b i{width:23px;height:23px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:var(--acc-soft);color:var(--orange)}
+.sec-title{display:flex;align-items:center;gap:12px;margin:30px 0 15px}.sec-title h2{font-size:20px;font-weight:700}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.tcard{position:relative;background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;text-align:right;overflow:hidden;transition:.22s;display:flex;flex-direction:column;gap:8px;color:var(--txt)}
+.tcard::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--tc),transparent)}
+.tcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--tc) 55%,transparent);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.tcard .wk{font-size:11px;font-weight:700;color:var(--tc);letter-spacing:.08em}.tcard h3{font-size:15.5px;font-weight:700;line-height:1.35}
+.tcard p{font-size:12.6px;color:var(--mut);line-height:1.6;flex:1}
+.tcard .meta{display:flex;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--dim)}.tcard .meta span{background:var(--ink);border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+.tcard .pbar{height:4px;background:var(--ink);border-radius:4px;overflow:hidden}.tcard .pbar i{display:block;height:100%;background:var(--tc);width:0;transition:width .5s}
+.srcbox{margin-top:32px;background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:18px 22px;font-size:13px;color:var(--mut)}
+.srcbox h3{color:var(--txt);font-size:15.5px;margin-bottom:8px}.srcbox ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.srcbox li{display:flex;gap:8px;align-items:baseline}.srcbox li::before{content:"◆";color:var(--amber);font-size:9px}
+.thead{position:relative;border:1px solid var(--line);border-radius:18px;padding:25px 27px 19px;margin-bottom:17px;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 13%,transparent),rgba(24,30,39,.55) 55%)}
+.thead::before{content:attr(data-week);position:absolute;left:14px;top:-34px;font-family:'Rubik';font-size:145px;font-weight:800;color:color-mix(in srgb,var(--acc) 9%,transparent);line-height:1;pointer-events:none}
+.crumb{font-size:12px;color:var(--dim);margin-bottom:8px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}.crumb a{font-size:12px}
+.thead h1{font-size:clamp(20px,3vw,29px);font-weight:800;line-height:1.3;margin-bottom:8px}.thead h1 em{font-style:normal;color:var(--acc)}
+.thead .intro{color:var(--mut);max-width:780px;font-size:14.5px}
+.tmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px}.tmeta span{background:rgba(14,17,22,.55);border:1px solid var(--line);border-radius:8px;padding:3px 10px;color:var(--mut)}.tmeta b{color:var(--acc)}
+.tprog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--mut)}
+.tprog .bar{flex:1;max-width:280px;height:6px;background:var(--ink);border-radius:6px;overflow:hidden}.tprog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--gold));transition:width .5s}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 15px}
+.chip{background:var(--sur);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:12.5px;color:var(--mut);transition:.16s;font-weight:600}
+.chip:hover{color:var(--txt);border-color:var(--line2)}.chip.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.toolbar .sp{flex:1}
+.tool-btn{background:var(--sur);border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:12.3px;color:var(--mut);display:inline-flex;gap:6px;align-items:center;transition:.16s}
+.tool-btn:hover{color:var(--txt);border-color:var(--line2)}.tool-btn.on{color:var(--gold);border-color:var(--amber);background:rgba(245,158,11,.1)}
+.tool-btn svg{width:14px;height:14px}.tool-btn.dl{color:var(--teal);border-color:rgba(45,212,191,.4)}.tool-btn.dl:hover{background:rgba(45,212,191,.1)}
+.card{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:18px 20px 11px;margin-bottom:14px;scroll-margin-top:calc(var(--top) + 16px);opacity:0;transform:translateY(15px);transition:opacity .5s,transform .5s,border-color .2s}
+.card.in{opacity:1;transform:none}.card:hover{border-color:var(--line2)}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc,#f59e0b) 60%,transparent);border-color:var(--acc,#f59e0b)}100%{box-shadow:none}}
+.card-top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.badge{font-size:10.5px;font-weight:700;border-radius:7px;padding:2.5px 10px;flex-shrink:0;margin-top:3px}
+.b-def{background:rgba(56,189,248,.14);color:var(--sky);border:1px solid rgba(56,189,248,.4)}
+.b-thm{background:rgba(245,158,11,.14);color:var(--gold);border:1px solid rgba(245,158,11,.4)}
+.b-form{background:rgba(232,121,249,.13);color:var(--mag);border:1px solid rgba(232,121,249,.4)}
+.b-alg{background:rgba(45,212,191,.13);color:var(--teal);border:1px solid rgba(45,212,191,.4)}
+.b-prop{background:rgba(167,139,250,.14);color:var(--vio);border:1px solid rgba(167,139,250,.4)}
+.card h3{font-size:16.5px;font-weight:700;flex:1;line-height:1.4}
+.brief{color:#c6d2e2;font-size:14.2px;margin-top:6px}
+details{border-top:1px dashed var(--line);margin-top:10px}
+details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 2px;font-size:13px;font-weight:700;color:var(--mut);transition:.15s;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--txt)}
+details summary svg{width:14px;height:14px;transition:transform .25s;flex-shrink:0}
+details[open]>summary svg.ch{transform:rotate(180deg)}
+details[open]>summary{color:var(--acc)}
+.det-body{padding:2px 4px 11px;font-size:13.8px;color:#cdd8e6;animation:fadein .3s}
+@keyframes fadein{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.sum-ico{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}.sum-ico svg{width:13px;height:13px}
+.si-det{background:rgba(56,189,248,.14);color:var(--sky)}.si-ex{background:rgba(163,230,53,.13);color:var(--lime)}
+.ex{background:var(--ink);border:1px solid var(--line);border-radius:11px;padding:10px 14px;margin-bottom:8px}
+.exq{font-size:13.5px}.exq b{color:var(--lime);font-size:11.5px;display:block;margin-bottom:3px;font-family:'Rubik'}
+.ex details{margin-top:6px}.ex details summary{padding:5px 0;font-size:12.3px;color:var(--teal)}.ex details[open]>summary{color:var(--teal)}
+.ex .det-body{font-size:13.2px;padding-bottom:4px}
+.vidrow{display:flex;flex-wrap:wrap;gap:9px;padding:4px 0 8px}
+.vidbtn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);border:1px solid var(--line);border-radius:11px;padding:8px 13px;font-size:12.8px;transition:.18s;color:var(--txt);text-align:right}
+.vidbtn:hover{border-color:var(--red);box-shadow:0 4px 16px rgba(248,113,113,.15);transform:translateY(-1px)}
+.vidbtn .pl{width:26px;height:26px;border-radius:8px;background:rgba(248,113,113,.15);color:var(--red);display:grid;place-items:center;flex-shrink:0}.vidbtn .pl svg{width:12px;height:12px}
+.vidbtn small{display:block;color:var(--dim);font-size:10.5px;line-height:1.2}
+.summary-mode .ex-wrap{display:none}
+.lab{background:linear-gradient(160deg,rgba(56,189,248,.07),rgba(24,30,39,.7) 45%,rgba(232,121,249,.06));border:1px solid var(--line2);border-radius:18px;padding:18px 20px;margin:22px 0}
+.lab-head{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+.lab-head .fl{width:33px;height:33px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#1a1206;flex-shrink:0}.lab-head .fl svg{width:16px;height:16px}
+.lab-head h2{font-size:17px;font-weight:700}.lab p.sub{color:var(--mut);font-size:12.8px;margin-bottom:12px}
+.lab-grid{display:grid;grid-template-columns:1fr 292px;gap:14px}
+.canvas-wrap{position:relative;background:#0b0e13;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-height:370px}
+.canvas-wrap canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}.canvas-wrap canvas:active{cursor:grabbing}
+.lab-read{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:5px;pointer-events:none;z-index:2}
+.lab-read span{background:rgba(11,14,19,.85);border:1px solid var(--line2);border-radius:8px;padding:3px 10px;font-size:11.8px;direction:ltr;unicode-bidi:isolate;font-family:'Rubik'}
+.lab-read b{color:var(--gold)}
+.lab-hint{position:absolute;bottom:8px;right:12px;font-size:10.5px;color:var(--dim);pointer-events:none;z-index:2}
+.lab-ctrl{background:rgba(14,17,22,.65);border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:470px;overflow-y:auto}
+.lc-row{display:flex;align-items:center;gap:9px;font-size:12.5px}.lc-row label{width:70px;flex-shrink:0;color:var(--mut);font-weight:600}
+.lc-row output{width:44px;text-align:center;font-family:'Rubik';font-size:12px;color:var(--gold);background:var(--ink);border-radius:6px;padding:1px 0;flex-shrink:0;direction:ltr}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--amber),var(--sky));outline:none;direction:ltr}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--orange);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--orange);cursor:pointer}
+.lc-toggles{display:flex;flex-wrap:wrap;gap:6px}
+.tgl{font-size:11.3px;font-weight:600;border-radius:99px;padding:4px 10px;border:1px solid var(--line);background:var(--ink);color:var(--dim);transition:.15s}
+.tgl.on{color:var(--tc,var(--sky));border-color:var(--tc,var(--sky));background:color-mix(in srgb,var(--tc,var(--sky)) 12%,transparent)}
+.lc-btns{display:flex;gap:7px;flex-wrap:wrap}
+.lbtn{flex:1;min-width:66px;background:var(--sur2);border:1px solid var(--line2);border-radius:9px;padding:7px 8px;font-size:11.8px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--txt)}
+.lbtn:hover{border-color:var(--amber);color:var(--gold)}.lbtn.play{background:var(--grad);color:#1a1206;border:none}.lbtn svg{width:13px;height:13px}
+select.lsel,.fsel{background:var(--ink);border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:6px 10px;font-family:inherit;font-size:12.5px}
+.lc-sep{height:1px;background:var(--line);margin:2px 0}
+.qsec{margin-top:30px}.qsec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.qsec-head h2{font-size:19px;font-weight:800}
+.cnt{background:var(--acc-soft);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:99px;font-size:12px;font-weight:700;padding:3px 12px}
+.legend{font-size:12.3px;color:var(--dim);margin-bottom:14px}
+.q{background:var(--sur);border:1px solid var(--line);border-radius:15px;padding:15px 18px 11px;margin-bottom:12px;scroll-margin-top:calc(var(--top) + 16px);opacity:0;transform:translateY(13px);transition:opacity .5s,transform .5s}
+.q.in{opacity:1;transform:none}.q.solved{border-color:rgba(74,222,128,.4)}
+.q-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.q-num{font-family:'Rubik';font-weight:800;font-size:13px;color:var(--acc)}
+.lvl{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 9px;color:#10141a}
+.lvl1{background:var(--grn)}.lvl2{background:var(--lime)}.lvl3{background:var(--gold)}.lvl4{background:var(--orange)}.lvl5{background:var(--red)}
+.q-type{font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1.5px 8px}
+.q-topic{font-size:10.5px;font-weight:700;color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);background:color-mix(in srgb,var(--tc) 12%,transparent);border-radius:6px;padding:1.5px 8px}
+.q-status{margin-inline-start:auto;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
+.q-status.ok{color:var(--grn)}.q-status.rev{color:var(--gold)}.q-status svg{width:13px;height:13px}
+.q-body{font-size:14.5px;line-height:1.8}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 4px}
+.opt{background:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:8px 13px;text-align:right;font-size:13.5px;display:flex;gap:10px;align-items:center;transition:.15s;line-height:1.6}
+.opt .ol{width:23px;height:23px;border-radius:8px;background:var(--sur2);display:grid;place-items:center;font-family:'Rubik';font-weight:700;font-size:11.5px;color:var(--mut);flex-shrink:0}
+.opt:hover{border-color:var(--line2)}.opt.sel{border-color:var(--sky);background:rgba(56,189,248,.08)}.opt.sel .ol{background:var(--sky);color:#08131c}
+.opt.good{border-color:var(--grn);background:rgba(74,222,128,.1)}.opt.good .ol{background:var(--grn);color:#07130a}
+.opt.bad{border-color:var(--red);background:rgba(248,113,113,.1);animation:shake .35s}.opt.bad .ol{background:var(--red);color:#170808}
+.opts.locked .opt{pointer-events:none;opacity:.85}.opts.locked .opt.good{opacity:1}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.q-fb{font-size:12.8px;font-weight:700;margin-top:6px}.q-fb.ok{color:var(--grn)}.q-fb.no{color:var(--red)}
+.q textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:11px;color:var(--txt);font-family:inherit;font-size:13.5px;padding:9px 12px;margin-top:10px;min-height:68px;resize:vertical;line-height:1.7}
+.q textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.13)}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.qbtn{background:var(--sur2);border:1px solid var(--line2);border-radius:9px;padding:6px 13px;font-size:12.3px;font-weight:700;display:inline-flex;align-items:center;gap:7px;transition:.15s;color:var(--txt)}
+.qbtn svg{width:13px;height:13px}.qbtn:hover{transform:translateY(-1px)}
+.qbtn.check{background:linear-gradient(135deg,var(--sky),#0ea5e9);border:none;color:#06121c}
+.qbtn.hintb{color:var(--gold)}.qbtn.solb{color:var(--teal)}.qbtn.gr-ok{color:var(--grn)}.qbtn.gr-no{color:var(--red)}
+.qbox{border-radius:11px;padding:11px 15px;margin-top:10px;font-size:13.6px;line-height:1.85;display:none;animation:fadein .3s}
+.qbox.open{display:block}
+.qbox.hint{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.35)}
+.qbox.hint b{color:var(--gold);display:flex;gap:7px;align-items:center;font-size:12.3px;margin-bottom:4px}
+.qbox.sol{background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.35)}
+.qbox.sol b{color:var(--teal);display:flex;gap:7px;align-items:center;font-size:12.3px;margin-bottom:4px}
+.qbox b svg{width:13px;height:13px}
+.graderow{display:flex;gap:8px;margin-top:9px;align-items:center;font-size:12.3px;color:var(--mut);flex-wrap:wrap}
+.tnav{display:flex;gap:12px;margin-top:30px}
+.tnav a{flex:1;background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:13px 18px;text-align:right;transition:.2s;display:flex;flex-direction:column;gap:3px;color:var(--txt)}
+.tnav a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.tnav small{color:var(--dim);font-size:11px}.tnav b{font-size:13.5px;font-family:'Rubik'}.tnav .nx{text-align:left;align-items:flex-end}
+.fbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px;position:sticky;top:calc(var(--top) + 8px);z-index:20;backdrop-filter:blur(10px)}
+.fbar label{font-size:11.5px;color:var(--dim);font-weight:700}.fgroup{display:flex;align-items:center;gap:6px}
+.fcount{margin-inline-start:auto;font-size:12.3px;color:var(--mut)}.fcount b{color:var(--gold)}
+.ptopic-head{display:flex;align-items:center;gap:10px;margin:24px 0 11px;scroll-margin-top:calc(var(--top) + 70px)}
+.ptopic-head h2{font-size:16.5px}.ptopic-head a{font-size:11.5px;margin-inline-start:auto}
+.empty{padding:38px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:14px;font-size:14.5px}
+.sheet-sec{margin-bottom:28px;scroll-margin-top:calc(var(--top) + 60px)}
+.sheet-head{display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 16%,transparent),transparent);border:1px solid color-mix(in srgb,var(--tc) 35%,transparent);margin-bottom:11px}
+.sheet-head h2{font-size:16px;flex:1}.sheet-head a{font-size:11.5px}
+.sgrid{columns:2;column-gap:13px}
+.scard{break-inside:avoid;background:var(--sur);border:1px solid var(--line);border-radius:13px;padding:13px 15px 9px;margin-bottom:13px;border-top:3px solid color-mix(in srgb,var(--tc) 60%,transparent)}
+.scard .stop{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.scard .stop b{font-size:14px;font-family:'Rubik';flex:1;line-height:1.4}
+.scard .sbrief{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.6}
+.scard .mathblock{margin:7px 0;padding:6px 10px}.scard .katex{font-size:.97em}
+.scard details{margin-top:6px}.scard details summary{font-size:11.8px;padding:5px 0}.scard .det-body{font-size:12.5px;padding-bottom:7px}
+.scard .iffhe{min-width:84px;font-size:12px}
+.compact .sbrief,.compact .sdet{display:none}
+.jumprow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.jump{width:34px;height:30px;border-radius:8px;border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);background:color-mix(in srgb,var(--tc) 12%,transparent);color:var(--tc);font-family:'Rubik';font-weight:700;font-size:12px}
+.jump:hover{background:color-mix(in srgb,var(--tc) 28%,transparent)}
+#modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(5,8,12,.78);backdrop-filter:blur(6px);padding:20px}
+#modal.open{display:flex}
+.modal-box{background:var(--sur2);border:1px solid var(--line2);border-radius:18px;width:min(880px,100%);overflow:hidden;animation:pop .28s cubic-bezier(.2,1.4,.4,1);max-height:92vh;overflow-y:auto}
+.modal-box.small{width:min(460px,100%)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{display:flex;align-items:center;gap:12px;padding:13px 19px;border-bottom:1px solid var(--line)}
+.modal-head b{flex:1;font-family:'Rubik';font-size:14.5px}.modal-head small{color:var(--dim);display:block;font-size:11.5px}
+.modal-x{background:var(--ink);border:1px solid var(--line);border-radius:9px;width:33px;height:33px;display:grid;place-items:center;flex-shrink:0}
+.modal-x:hover{border-color:var(--red);color:var(--red)}.modal-x svg{width:15px;height:15px}
+.vframe{position:relative;padding-top:56.25%;background:#000}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal-foot{padding:10px 19px;font-size:12.3px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.modal-body{padding:17px 21px;font-size:14px;line-height:1.9}
+.modal-btns{display:flex;gap:10px;padding:0 21px 19px}
+.btn-danger{background:linear-gradient(135deg,var(--red),#ef4444);color:#fff;border:none;border-radius:10px;padding:10px 19px;font-weight:700;font-size:13.5px;flex:1}
+.btn-cancel{background:var(--sur);border:1px solid var(--line2);color:var(--txt);border-radius:10px;padding:10px 19px;font-weight:700;font-size:13.5px;flex:1}
+.exp-actions{display:flex;gap:9px;flex-wrap:wrap;padding:14px 19px 4px}
+.exp-frame{margin:12px 19px 19px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff}
+.exp-frame iframe{display:block;width:100%;height:52vh;border:0;background:#fff}
+#toast{position:fixed;bottom:24px;right:50%;transform:translate(50%,80px);background:var(--sur2);border:1px solid var(--amber);border-radius:12px;padding:10px 21px;font-size:13.5px;font-weight:600;z-index:99;transition:.35s;box-shadow:0 12px 34px rgba(0,0,0,.5);opacity:0;display:flex;gap:9px;align-items:center;max-width:90vw}
+#toast.show{transform:translate(50%,0);opacity:1}#toast svg{width:16px;height:16px;color:var(--gold);flex-shrink:0}
+#totop{position:fixed;bottom:24px;left:24px;width:45px;height:45px;border-radius:13px;background:var(--grad);border:none;color:#1a1206;display:grid;place-items:center;z-index:55;opacity:0;pointer-events:none;transition:.3s}
+#totop.show{opacity:1;pointer-events:auto}#totop svg{width:18px;height:18px}
+footer.site{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s}.reveal.in{opacity:1;transform:none}
+@media(max-width:1120px){#side{position:fixed;top:var(--top);right:0;bottom:0;max-height:none;border-radius:0;z-index:66;width:300px;transform:translateX(105%);transition:transform .3s;background:var(--sur)}#side.open{transform:none;box-shadow:-20px 0 60px rgba(0,0,0,.5)}#scrim.show{display:block}#burger{display:flex}.lab-grid{grid-template-columns:1fr}.lab-ctrl{max-height:none}.sgrid{columns:1}}
+@media(max-width:900px){.tabs .tl{display:none}.tab{padding:7px 9px}.brand{max-width:150px}}
+@media(max-width:680px){body{font-size:15px}#layout{padding:calc(var(--top) + 12px) 11px 50px}.brand small{display:none}.brand{max-width:120px}.brand b{font-size:13px}.ringwrap small{display:none}.hero{padding:25px 17px}.how,.feat2{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.thead{padding:18px 15px}.card,.q{padding:13px 13px 9px}.canvas-wrap{min-height:290px}.tnav{flex-direction:column}.fbar{position:static}.tabs{display:none}.exp-frame iframe{height:44vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* סגנונות הדפסה ישירה של האתר */
+@media print {
+  body { background: #fff !important; color: #111 !important; font-size: 13pt; }
+  body::before, body::after, .orb, #topbar, #side, #scrim, #totop, #toast, #modal, .toolbar, .fbar, .jumprow, .tnav, .q-actions, .graderow, .lab, .vidrow, .sec-title:has(+ .vidrow), .cta-row, .feat2, .how, .srcbox, footer.site { display: none !important; }
+  #layout { display: block !important; padding: 0 !important; max-width: 100% !important; }
+  #view { width: 100% !important; }
+  .thead, .card, .q, .scard, .ex, .qbox.sol { background: #fff !important; color: #111 !important; border: 1px solid #ccc !important; box-shadow: none !important; opacity: 1 !important; transform: none !important; break-inside: avoid; }
+  .thead h1, .hero h1 { -webkit-text-fill-color: #111 !important; color: #111 !important; }
+  .brief, .det-body, .q-body, .sbrief, .intro { color: #222 !important; }
+  .mathblock { background: #f5f7fa !important; border: 1px solid #ddd !important; }
+  .sgrid { columns: 1 !important; }
+  details { display: block !important; }
+  details > * { display: block !important; }
+  .qbox.sol { display: block !important; margin-top: 8px; }
+}
+body.focus-mode #side { display: none !important; }
+body.focus-mode #layout { max-width: 1120px; }
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div>
+<header id="topbar">
+ <button id="burger" aria-label="תפריט"></button>
+ <a class="brand" href="#/" data-nav="__home" aria-label="דף הבית"><b id="brandName">אלגברה ליניארית א׳</b><small>סיכום אינטראקטיבי · סמסטר א׳ · הנדסה</small></a>
+ <button class="icon-btn" data-act="fullscreen" title="מסך מלא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+ <nav class="tabs">
+  <a class="tab" href="#/" data-tab="home" data-nav="__home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span class="tl">הנושאים</span></a>
+  <a class="tab" href="#/sheet" data-tab="sheet" data-nav="__sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span class="tl">דף נוסחאות</span></a>
+  <a class="tab" href="#/practice" data-tab="practice" data-nav="__practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="tl">כל התרגילים</span></a>
+ </nav>
+ <div class="searchwrap">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="search" type="search" placeholder="חיפוש הגדרה, משפט או תרגיל…" autocomplete="off">
+  <div id="results"></div>
+ </div>
+ <div class="ringwrap" title="ההתקדמות שלך">
+  <svg viewBox="0 0 36 36"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="ring" cx="18" cy="18" r="15"/></svg>
+  <span><span id="ringpct">0%</span><small>הושלמו</small></span>
+ </div>
+</header>
+<div id="scrim"></div>
+<div id="layout">
+ <aside id="side">
+  <button class="nav-it" data-nav="__home" style="--tc:#fb923c"><span class="nav-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-tx"><b>דף הבית — כל הנושאים</b></span></button>
+  <button class="nav-it" data-nav="__sheet" style="--tc:#e879f9"><span class="nav-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><span class="nav-tx"><b>דף נוסחאות — הכל ביחד</b></span></button>
+  <button class="nav-it" data-nav="__practice" style="--tc:#4ade80"><span class="nav-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="nav-tx"><b>כל התרגילים — 130 שאלות</b></span></button>
+  <h3>13 השבועות של הסילבוס</h3>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+   <button class="ghost-btn" data-act="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg>תרגול אקראי</button>
+   <button class="ghost-btn" data-act="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg>מקורות וקישורים</button>
+   <button class="ghost-btn" data-act="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>איפוס התקדמות</button>
+  </div>
+ </aside>
+ <main id="view"></main>
+</div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toast"></div>
+<button id="totop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
+<noscript><p style="padding:100px 20px;text-align:center">האתר דורש JavaScript.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+"use strict";
+const M=String.raw;
+function rich(s){return String(s).replace(/\$\$([\s\S]+?)\$\$/g,(m,t)=>'<span class="md" data-tex="'+encodeURIComponent(t)+'"></span>').replace(/\\\(([\s\S]+?)\\\)/g,(m,t)=>'<span class="mi" data-tex="'+encodeURIComponent(t)+'"></span>');}
+function texSpan(t,disp){return '<span class="'+(disp?'md':'mi')+'" data-tex="'+encodeURIComponent(t)+'"></span>';}
+function typeset(root){root.querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;el.dataset.done="1";const t=decodeURIComponent(el.dataset.tex);if(window.katex){try{katex.render(t,el,{throwOnError:false,strict:false,displayMode:el.classList.contains('md')});}catch(e){el.innerHTML='<span class="texfall">'+t.replace(/</g,'&lt;')+'</span>';}}else el.innerHTML='<span class="texfall">'+t.replace(/</g,'&lt;')+'</span>';});}
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(msg){const t=$('#toast');t.innerHTML=IC.check+'<span>'+msg+'</span>';t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),3400);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
+function plain(s){return String(s).replace(/<[^>]+>/g,' ').replace(/\\\(|\\\)|\$\$/g,'').replace(/\s+/g,' ').trim();}
+const LV=['','בסיסי','תרגול','בינוני','מתקדם','רמת מבחן'];
+const TY={def:['הגדרה','b-def'],thm:['משפט','b-thm'],form:['נוסחה','b-form'],alg:['אלגוריתם','b-alg'],prop:['תכונה','b-prop']};
+const V3=(id,t)=>({t,src:'3Blue1Brown · אנגלית',yt:id});
+const CAMPUS={t:'אלגברה ליניארית — קמפוס IL',src:'קמפוס IL · עברית · חינם',url:'https://campus.gov.il/'};
+const HV=q=>({t:'הרצאות בעברית — '+q,src:'YouTube · עברית',url:'https://www.youtube.com/results?search_query='+encodeURIComponent('אלגברה ליניארית '+q)});
+const TOPICS=[
+{id:'t1',week:1,acc:'#fb923c',title:'קבוצות ווקטורים במישור',full:'קבוצות: סימונים, שייכות, הכלה, שוויון, איחוד וחיתוך · גיאומטריה של וקטורים במישור',intro:'השפה הבסיסית של הקורס: קבוצות מספרים, ואז המישור — חיבור וקטורים, כפל בסקלר, מכפלה סקלרית, זוויות וישרים.',lab:{kind:'vec'},
+videos:[V3('fNk_zzaMoSs','מהו וקטור? — יסודות האלגברה הליניארית'),CAMPUS,HV('וקטורים במישור מכפלה סקלרית')],
+cards:[
+{ty:'def',t:'קבוצות מספרים ושייכות',brief:M`קבוצה = אוסף איברים ללא חשיבות לסדר או לחזרות. \(a\in A\) — שייך; \(a\notin A\) — לא שייך.`,math:M`\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C},\qquad \mathbb{Q}=\left\{\tfrac{m}{n}\mid m,n\in\mathbb{Z},\ n\neq0\right\}`,det:M`\(\mathbb{R}\) כולל גם אי־רציונליים (\(\sqrt2,\pi\) — פיתוח עשרוני לא מחזורי). \(F\) מסמן \(\mathbb{R}\) או \(\mathbb{C}\). סימון: \(2\mathbb{N}=\{2n\mid n\in\mathbb{N}\}\).`,ex:[{q:M`האם \(\{1,2,2\}=\{2,1\}\)?`,s:M`כן — סדר וחזרות לא משנים קבוצה.`},{q:M`האם \(\sqrt2\in\mathbb{Q}\)?`,s:M`לא — \(\sqrt2\) אי־רציונלי; שייך ל-\(\mathbb{R}\) בלבד.`}]},
+{ty:'def',t:'הכלה ושוויון קבוצות',brief:M`\(A\subseteq B\): כל איבר של \(A\) נמצא ב-\(B\). שוויון מוכיחים בשתי הכלות.`,math:M`A=B\iff A\subseteq B\ \wedge\ B\subseteq A`,det:M`לוקחים איבר כללי \(x\in A\), מראים \(x\in B\), ואז הפוך. הפרכה: דוגמה נגדית אחת.`,ex:[{q:M`הוכח: \(\{2n\mid n\in\mathbb{N}\}\) = הטבעיים הזוגיים.`,s:M`כל \(2n\) טבעי זוגי; כל זוגי \(m\) הוא \(2\cdot\tfrac m2\) עם \(\tfrac m2\in\mathbb{N}\). ∎`},{q:M`האם \(\{1,3\}\subseteq\{-1,1,2,3\}\)?`,s:M`כן. הכיוון ההפוך לא (2 חסר).`}]},
+{ty:'def',t:'איחוד וחיתוך',brief:M`חיתוך — המשותפים; איחוד — כל האיברים, פעם אחת כל אחד.`,math:M`A\cap B\subseteq A\subseteq A\cup B,\qquad A\cap B\subseteq B\subseteq A\cup B`,det:M`כפולות 3 ∩ כפולות 5 = כפולות 15 (3,5 זרים). באיחוד לא סופרים כפול.`,ex:[{q:M`\(A=\{1,2,3\},B=\{2,3,4\}\): חשב.`,s:M`\(A\cap B=\{2,3\}\), \(A\cup B=\{1,2,3,4\}\).`},{q:M`\(\mathbb{R}\cap\mathbb{C}\), \(\mathbb{R}\cup\mathbb{C}\)?`,s:M`\(\mathbb{R}\) ו-\(\mathbb{C}\) בהתאמה (כי \(\mathbb{R}\subseteq\mathbb{C}\)).`}]},
+{ty:'def',t:'וקטורים במישור: פעולות ונורמה',brief:M`זוג סדור; חיבור רכיב־רכיב (כלל המקבילית), כפל בסקלר (מתיחה/היפוך). גודל = פיתגורס.`,math:M`(a_1,a_2)+(b_1,b_2)=(a_1+b_1,a_2+b_2),\quad c(a,b)=(ca,cb),\quad \|(a,b)\|=\sqrt{a^2+b^2}`,det:M`הווקטור מ-\(A\) ל-\(B\) הוא \(B-A\). \(\|cv\|=|c|\|v\|\); נרמול: \(\tfrac{v}{\|v\|}\) — וקטור יחידה באותו כיוון.`,ex:[{q:M`חשב \(3(1,2)-2(4,-1)\).`,s:M`\((3,6)-(8,-2)=(-5,8)\).`},{q:M`\(\|(3,-4)\|\)?`,s:M`\(\sqrt{9+16}=5\).`}]},
+{ty:'def',t:'מכפלה סקלרית',brief:M`מחזירה סקלר; מקודדת גדלים וזווית.`,math:M`(a_1,a_2)\cdot(b_1,b_2)=a_1b_1+a_2b_2,\qquad v\cdot v=\|v\|^2`,det:M`סימטרית, ליניארית בכל משתנה, \((\alpha v)\cdot w=\alpha(v\cdot w)\). \(\|v\|=0\) אם ורק אם \(v=0\). הבסיס למכפלה פנימית (שבוע 12).`,ex:[{q:M`\((1,3)\cdot(2,5)\)?`,s:M`\(2+15=17\).`},{q:M`\((1,5)\cdot(-5,1)\)?`,s:M`\(-5+5=0\) — מאונכים.`}]},
+{ty:'thm',t:'זווית ואורתוגונליות',brief:M`המכפלה קובעת את הזווית; מאונכים אם ורק אם המכפלה 0.`,math:M`\cos\theta=\frac{v\cdot w}{\|v\|\|w\|},\qquad v\perp w\iff v\cdot w=0`,det:M`הוכחה: משפט הקוסינוסים + \(\|v-w\|^2=\|v\|^2-2v\cdot w+\|w\|^2\). הזווית בין 0 ל-\(\pi\); האפס מוגדר מאונך לכל.`,ex:[{q:M`זווית בין \((1,0),(1,1)\)?`,s:M`\(\cos\theta=\tfrac1{\sqrt2}\Rightarrow45^\circ\).`},{q:M`\((2,-1)\perp(1,2)\)?`,s:M`\(2-2=0\) — כן.`}]},
+{ty:'form',t:'ישר במישור: שתי הצגות',brief:M`פרמטרית: נקודה+כיוון. אלגברית: \(ax+by=c\) עם נורמל \((a,b)\).`,math:M`L=\{p+td\},\qquad d=(d_1,d_2)\Rightarrow n=(-d_2,d_1),\qquad n\cdot(x-x_0,y-y_0)=0`,det:M`פרמטרי→אלגברי: נורמל מאונך לכיוון. אלגברי→פרמטרי: שתי נקודות על הישר (נוח: חיתוך עם הצירים). אף הצגה לא יחידה.`,ex:[{q:M`אלגברית ל-\(\{(1,2)+t(3,1)\}\).`,s:M`נורמל \((-1,3)\): \(-(x-1)+3(y-2)=0\Rightarrow -x+3y=5\).`},{q:M`פרמטרית ל-\(2x+3y=6\).`,s:M`נקודות \((3,0),(0,2)\); כיוון \((-3,2)\): \(\{(3,0)+t(-3,2)\}\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`איזה מספר שייך ל-\(\mathbb{Z}\) אך לא ל-\(\mathbb{N}\)?`,opts:[M`\(5\)`,M`\(-3\)`,M`\(\tfrac12\)`,M`\(\sqrt2\)`],ans:1,hint:M`שלמים כולל שליליים.`,sol:M`\(-3\) שלם שלילי. \(\tfrac12,\sqrt2\) לא שלמים.`},
+{lvl:1,mc:1,q:M`\(\{1,2,3\}\cap\{2,3,4\}\) =`,opts:[M`\(\{1,2,3,4\}\)`,M`\(\{2,3\}\)`,M`\(\{1,4\}\)`,M`\(\varnothing\)`],ans:1,hint:M`המשותפים.`,sol:M`\(\{2,3\}\).`},
+{lvl:1,mc:1,q:M`\((1,2)+(3,-1)\) =`,opts:[M`\((4,1)\)`,M`\((3,-2)\)`,M`\((4,3)\)`,M`\((2,3)\)`],ans:0,hint:M`רכיב־רכיב.`,sol:M`\((4,1)\).`},
+{lvl:1,mc:1,q:M`\(\|(3,4)\|\) =`,opts:[M`\(7\)`,M`\(\sqrt7\)`,M`\(5\)`,M`\(25\)`],ans:2,hint:M`שורש סכום ריבועים.`,sol:M`\(\sqrt{25}=5\).`},
+{lvl:2,q:M`חשב \(2(1,-3)-(4,2)\) ואת גודל התוצאה.`,hint:M`כפל, חיסור, נורמה.`,sol:M`\((-2,-8)\); גודל \(\sqrt{68}=2\sqrt{17}\).`},
+{lvl:2,mc:1,q:M`\((1,2)\) ו-\((-2,1)\):`,opts:[M`מקבילים`,M`מאונכים`,M`שווים`,M`זווית \(45^\circ\)`],ans:1,hint:M`מכפלה סקלרית.`,sol:M`\(-2+2=0\) ⇒ מאונכים (סיבוב \(90^\circ\)).`},
+{lvl:3,q:M`זווית בין \((1,\sqrt3)\) ל-\((1,0)\).`,hint:M`\(\cos\theta=\tfrac{v\cdot w}{\|v\|\|w\|}\).`,sol:M`\(\cos\theta=\tfrac12\Rightarrow60^\circ\).`},
+{lvl:3,q:M`הצגה אלגברית ל-\(\{(2,-1)+t(1,4)\}\).`,hint:M`נורמל \((-4,1)\).`,sol:M`\(-4(x-2)+(y+1)=0\Rightarrow4x-y=9\). בדיקה: \((2,-1)\): \(8+1=9\) ✓.`},
+{lvl:4,mc:1,q:M`\((2,6)\) ו-\((-1,-3)\):`,opts:[M`בת"ל`,M`קו־ליניאריים, אותו כיוון`,M`קו־ליניאריים, כיוונים מנוגדים`,M`מאונכים`],ans:2,hint:M`חפש \(v=cw\).`,sol:M`\((2,6)=-2(-1,-3)\) ⇒ מנוגדים.`},
+{lvl:5,q:M`הוכח: \(\|v+w\|^2+\|v-w\|^2=2\|v\|^2+2\|w\|^2\).`,hint:M`פתח נורמות כמכפלה סקלרית.`,sol:M`\(\|v\pm w\|^2=\|v\|^2\pm2v\cdot w+\|w\|^2\); בחיבור המעורבים מצטמצמים. ∎`}]},
+{id:'t2',week:2,acc:'#38bdf8',title:'המרחב התלת־ממדי ומערכות משוואות',full:'גיאומטריה של וקטורים במרחב התלת־ממדי · מערכות משוואות ליניאריות',intro:'שלושה ממדים: ישרים ומישורים, נורמות וזוויות — והכלי המרכזי: מערכת משוואות ומטריצת המקדמים.',
+videos:[V3('fNk_zzaMoSs','וקטורים בתלת־ממד'),V3('uQhTuRlWMxw','מערכות משוואות כמטריצות'),CAMPUS,HV('ישרים ומישורים במרחב')],
+cards:[
+{ty:'def',t:'המרחב התלת־ממדי: פעולות ונורמה',brief:M`שלשה סדורה; פעולות רכיב־רכיב; פיתגורס "פעמיים".`,math:M`\|(x,y,z)\|=\sqrt{x^2+y^2+z^2},\qquad \|cv\|=|c|\|v\|`,det:M`המרחק בין \(A,B\) הוא \(\|B-A\|\). שוויון וקטורים = שוויון בכל רכיב; הסדר קריטי.`,ex:[{q:M`\((2,4,6)+(1,3,5)\)?`,s:M`\((3,7,11)\).`},{q:M`\(\|(2,3,6)\|\)?`,s:M`\(\sqrt{49}=7\).`}]},
+{ty:'def',t:'מכפלה סקלרית וזווית במרחב',brief:M`שלושה רכיבים; שני וקטורים פורשים מישור אחד והזווית מחושבת שם.`,math:M`v\cdot w=\sum a_ib_i,\qquad \cos\theta=\frac{v\cdot w}{\|v\|\|w\|},\qquad v\perp w\iff v\cdot w=0`,det:M`אותן תכונות כמו במישור. אורתוגונליות = כלי עבודה: נורמל למישור, מאונכות ישר־מישור.`,ex:[{q:M`\((1,3,2)\cdot(2,5,-1)\)?`,s:M`\(2+15-2=15\).`},{q:M`\((1,4,1)\perp(-5,1,1)\)?`,s:M`\(-5+4+1=0\) — כן.`}]},
+{ty:'def',t:'ישר במרחב',brief:M`נקודה + כיוון. משוואה אחת = מישור; ישר = שתי משוואות (חיתוך מישורים).`,math:M`L=\{(x_0,y_0,z_0)+t(a,b,c)\mid t\in\mathbb{R}\}`,det:M`כל משוואה מורידה מימד: 3→2→1. ההצגה לא יחידה: כל נקודה וכל כפולה ≠0 של הכיוון.`,ex:[{q:M`ישר דרך \((1,1,1),(2,3,4)\).`,s:M`כיוון \((1,2,3)\): \(\{(1,1,1)+t(1,2,3)\}\).`},{q:M`האם \((3,5,7)\) עליו?`,s:M`כן, \(t=2\).`}]},
+{ty:'def',t:'מישור במרחב',brief:M`אלגברית: \(ax+by+cz=d\), נורמל \((a,b,c)\). פרמטרית: נקודה + שני כיוונים בת"ל.`,math:M`H=\{p+su+tv\}=\{(x,y,z)\mid ax+by+cz=d\}`,det:M`הנורמל מאונך לכל וקטור במישור: \(n\cdot(x-x_0,y-y_0,z-z_0)=0\). \(u,v\) חייבים בת"ל אחרת מתקבל ישר.`,ex:[{q:M`מישור דרך \((1,0,2)\), נורמל \((2,-1,3)\).`,s:M`\(2x-y+3z=8\).`},{q:M`נורמל ונקודה של \(x+2y+z=4\).`,s:M`נורמל \((1,2,1)\); נקודה \((4,0,0)\).`}]},
+{ty:'alg',t:'מעבר בין הצגות המישור',brief:M`פרמטרי→אלגברי: נורמל מאונך לשני הכיוונים (2 משוואות, 3 נעלמים). הפוך: 3 נקודות.`,math:M`n\cdot u=0,\ n\cdot v=0\ \Rightarrow\ n;\qquad d=n\cdot p`,det:M`הנורמלים כפולות זה של זה — בוחרים נוח. \(d=n\cdot p\). הפוך: חיתוכים עם הצירים.`,ex:[{q:M`אלגברית ל-\(\{(1,-1,0)+t(2,3,1)+s(1,4,-2)\}\).`,s:M`\(2a+3b+c=0,\ a+4b-2c=0\Rightarrow n=(-2,1,1)\), \(d=-3\): \(-2x+y+z=-3\).`},{q:M`פרמטרית ל-\(x+2y+z=4\).`,s:M`\(\{(4,0,0)+t(-2,1,0)+s(-1,0,1)\}\).`}]},
+{ty:'def',t:'מערכת משוואות ליניארית (ממ"ל)',brief:M`\(m\) משוואות ב-\(n\) נעלמים; פתרון מקיים את כולן. מקודדת במטריצה.`,math:M`Ax=b,\qquad [A|b]=\left(\begin{array}{ccc|c}a_{11}&\cdots&a_{1n}&b_1\\ \vdots&&\vdots&\vdots\\ a_{m1}&\cdots&a_{mn}&b_m\end{array}\right)`,det:M`משתנה חסר — מקדמו 0. הומוגנית: \(b=0\), תמיד יש הפתרון הטריוויאלי \(x=0\).`,ex:[{q:M`מטריצה מורחבת של \(x+y+z=3,\ x+2y+z=4,\ x+y+3z=5\).`,s:M`\(\left(\begin{smallmatrix}1&1&1&3\\1&2&1&4\\1&1&3&5\end{smallmatrix}\right)\).`},{q:M`האם \((1,1,1)\) פתרון?`,s:M`כן — שלוש הבדיקות מתקיימות.`}]}],
+qs:[
+{lvl:1,mc:1,q:M`\(\|(1,2,2)\|\) =`,opts:[M`\(5\)`,M`\(3\)`,M`\(\sqrt5\)`,M`\(9\)`],ans:1,hint:M`שורש סכום ריבועים.`,sol:M`\(\sqrt9=3\).`},
+{lvl:1,mc:1,q:M`כיוון הישר \(\{(0,1,2)+t(3,-1,4)\}\):`,opts:[M`\((0,1,2)\)`,M`\((3,-1,4)\)`,M`\((3,0,6)\)`,M`\((1,-1,1)\)`],ans:1,hint:M`הווקטור של \(t\).`,sol:M`\((3,-1,4)\).`},
+{lvl:1,mc:1,q:M`נורמל ל-\(3x-y+2z=7\):`,opts:[M`\((3,-1,2)\)`,M`\((3,1,2)\)`,M`\((7,0,0)\)`,M`רק \((-3,1,-2)\)`],ans:0,hint:M`המקדמים.`,sol:M`\((3,-1,2)\); כל כפולה ≠0 גם נורמל.`},
+{lvl:2,q:M`זווית בין \((1,1,0)\) ל-\((0,1,1)\).`,hint:M`מכפלה 1, נורמות \(\sqrt2\).`,sol:M`\(\cos\theta=\tfrac12\Rightarrow60^\circ\).`},
+{lvl:2,mc:1,q:M`מספרי פתרונות אפשריים לממ"ל:`,opts:[M`1 או אינסוף`,M`0, 1 או אינסוף`,M`תמיד ≥1`,M`0 או 1`],ans:1,hint:M`\(x=1,x=2\)?`,sol:M`שלושת המצבים; אין "בדיוק 2".`},
+{lvl:2,q:M`חיתוך \(\{(1,1,1)+t(1,2,3)\}\) עם \(x+y+z=9\).`,hint:M`הצב ופתור ל-\(t\).`,sol:M`\(3+6t=9\Rightarrow t=1\): \((2,3,4)\).`},
+{lvl:3,q:M`מישור דרך \((1,2,3),(1,-1,0),(2,3,1)\) — פרמטרית.`,hint:M`נקודה + שני הפרשים.`,sol:M`\(\{(1,2,3)+t(0,-3,-3)+s(1,1,-2)\}\).`},
+{lvl:3,mc:1,q:M`\(L=\{(1,0,3)+t(2,-4,5)\}\), \(H:5x-2z=1\):`,opts:[M`נחתכים`,M`מקבילים`,M`הישר מוכל`,M`אי אפשר לקבוע`],ans:1,hint:M`כיוון·נורמל, ואז נקודה.`,sol:M`\(10-10=0\) ⇒ מקבילים/מוכל; \(5-6=-1\neq1\) ⇒ מקבילים.`},
+{lvl:4,q:M`ישר החיתוך של \(x+y+z=1\) ו-\(3x+2y+z=3\).`,hint:M`חיסור משוואות.`,sol:M`\(y=2-2x,\ z=x-1\): \(\{(0,2,-1)+t(1,-2,1)\}\).`},
+{lvl:5,q:M`\(x+y=3,\ 2x-y=0,\ x+2y=a\): לאיזה \(a\) יש פתרון?`,hint:M`שתי הראשונות קובעות \((x,y)\).`,sol:M`\(x=1,y=2\); \(a=5\) — פתרון יחיד; אחרת סתירה.`}]},
+{id:'t3',week:3,acc:'#a3e635',title:'דירוג, פעולות שורה ומטריצות',full:'המשך מערכות משוואות ליניאריות · מטריצות ופעולות עליהן',intro:'השיטה שמפרקת כל מערכת: פעולות שורה ודירוג גאוס — וכמה פתרונות יש עוד לפני שמוצאים אותם.',
+videos:[V3('uQhTuRlWMxw','דירוג גאוס — פתרון מערכות'),V3('XkY2DOUCWMU','כפל מטריצות כהרכבה'),CAMPUS,HV('דירוג גאוס מטריצות')],
+cards:[
+{ty:'def',t:'פעולות שורה אלמנטריות (א"שפ)',brief:M`שלוש פעולות שומרות־פתרונות: כפל שורה בסקלר ≠0, הוספת כפולת שורה, החלפה.`,math:M`cR_i\to R_i\ (c\neq0),\qquad R_i+cR_j\to R_i,\qquad R_i\leftrightarrow R_j`,det:M`כל פעולה הפיכה ⇒ שקילות שורות ⇒ אותה קבוצת פתרונות. כפל ב־0 אסור — מוחק משוואה!`,ex:[{q:M`ההפוכה של \(R_2+3R_1\to R_2\)?`,s:M`\(R_2-3R_1\to R_2\).`},{q:M`הפעל \(R_2-2R_1\) על \(\left(\begin{smallmatrix}1&3\\2&7\end{smallmatrix}\right)\).`,s:M`\(\left(\begin{smallmatrix}1&3\\0&1\end{smallmatrix}\right)\).`}]},
+{ty:'def',t:'מטריצה מדורגת וקנונית',brief:M`מדורגת: אפס למטה, מובילים בעמודות מתקדמות. קנונית: מוביל 1 יחיד בעמודתו.`,math:M`\left(\begin{array}{ccc|c}1&0&2&5\\0&1&-1&3\\0&0&0&0\end{array}\right)`,det:M`בקנונית כל משתנה תלוי מבודד — קוראים פתרון. הצורה הקנונית יחידה; עמודות מוביל = "ציר".`,ex:[{q:M`האם \(\left(\begin{smallmatrix}1&2&3\\0&0&4\\0&5&0\end{smallmatrix}\right)\) מדורגת?`,s:M`לא — מוביל שורה 3 לפני מוביל שורה 2.`},{q:M`האם \(\left(\begin{smallmatrix}1&0&5\\0&2&3\end{smallmatrix}\right)\) קנונית?`,s:M`לא — המוביל 2; נרמול \(R_2/2\) ישלים.`}]},
+{ty:'alg',t:'דירוג גאוס (-זורדן)',brief:M`עמודה־עמודה: מוביל (החלפה+נרמול), איפוס מתחת; בסוף גם מעל.`,math:M`[A|b]\ \longrightarrow\ [\mathrm{RREF}|b']`,det:M`עמודה אפסית — מדלגים (משתנה חופשי). שורת \((0\cdots0|\beta\neq0)\) = סתירה. דירוג חלקי מספיק לדרגה.`,ex:[{q:M`דרג \(\left(\begin{smallmatrix}1&1&1&3\\1&2&1&4\\1&1&3&5\end{smallmatrix}\right)\).`,s:M`מתקבל \(I\) עם עמודה \((1,1,1)\) — פתרון יחיד \((1,1,1)\).`},{q:M`שורת \((0\ 0\ 0|5)\)?`,s:M`\(0=5\) — סתירה, אין פתרון.`}]},
+{ty:'def',t:'דרגה ומשתנים',brief:M`דרגה = מספר המובילים. עמודת מוביל = תלוי; השאר חופשיים (פרמטרים).`,math:M`0\le\operatorname{rank}(A)\le\min\{m,n\},\qquad \#\mathrm{free}=n-\operatorname{rank}(A)`,det:M`הדרגה לא תלויה בדרך הדירוג. מספר הפרמטרים = מימד מרחב הפתרונות ההומוגני.`,ex:[{q:M`דרגת \(\left(\begin{smallmatrix}1&0&2\\0&1&3\\0&0&0\end{smallmatrix}\right)\)?`,s:M`2.`},{q:M`5 נעלמים, דרגה 3 — כמה פרמטרים?`,s:M`2.`}]},
+{ty:'thm',t:'מספר הפתרונות של מערכת',brief:M`השוואת דרגות קובעת הכל. כל שורה: המסקנה מתקיימת אם ורק אם התנאי.`,rows:[['אין פתרון',M`\operatorname{rank}(A)<\operatorname{rank}[A|b]`],['פתרון יחיד',M`\operatorname{rank}(A)=\operatorname{rank}[A|b]=n`],['אינסוף פתרונות',M`\operatorname{rank}(A)=\operatorname{rank}[A|b]<n`]],det:M`הומוגנית: לעולם אין סתירה; אם \(m<n\) אז בהכרח אינסוף פתרונות.`,ex:[{q:M`הומוגנית 2 משוואות, 4 נעלמים?`,s:M`אינסוף (≥2 פרמטרים).`},{q:M`\(A\in M_3\), דרגות 3?`,s:M`פתרון יחיד לכל \(b\).`}]},
+{ty:'form',t:'מבנה קבוצת הפתרונות',brief:M`כל הפתרונות = פרטי אחד + כל פתרונות ההומוגנית.`,math:M`\{x\mid Ax=b\}=\{x_0+y\mid Ay=0\}`,det:M`הוכחה בשתי הכלות. גיאומטרית: תת־מרחב מוזז ע"י \(x_0\).`,ex:[{q:M`\(x+y=1\) כפרטי+הומוגני.`,s:M`\(\{(1,0)+t(1,-1)\}\).`},{q:M`\(x_1,x_2\) פתרונות — \(A(x_1-x_2)\)?`,s:M`\(0\) — ההפרש בהומוגנית.`}]},
+{ty:'def',t:'חשבון מטריצות: חיבור, כפל, שחלוף',brief:M`חיבור/סקלר רכיב־רכיב (אותו גודל). כפל: שורה×עמודה; לא קומוטטיבי! שחלוף הופך סדר.`,math:M`(A+B)_{ij}=A_{ij}+B_{ij},\quad (AB)_{ij}=\sum_k A_{ik}B_{kj},\quad (AB)^t=B^tA^t`,det:M`\(AB\) מוגדר כשעמודות \(A\)=שורות \(B\). קיבוץ, פילוג, \(AI=IA=A\). \((A^t)_{ij}=A_{ji}\).`,ex:[{q:M`\(\left(\begin{smallmatrix}2&3\\1&4\end{smallmatrix}\right)\left(\begin{smallmatrix}5&6\\7&8\end{smallmatrix}\right)\)?`,s:M`\(\left(\begin{smallmatrix}31&36\\33&38\end{smallmatrix}\right)\).`},{q:M`\(AB\) ל-\(A,B\in M_{2\times3}\)?`,s:M`לא מוגדר; \(AB^t\) כן.`}]}],
+qs:[
+{lvl:1,mc:1,q:M`\(A\in M_{2\times3},B\in M_{3\times4}\): גודל \(AB\)?`,opts:[M`\(3\times3\)`,M`\(2\times4\)`,M`\(4\times2\)`,M`לא מוגדר`],ans:1,hint:M`חיצוני.`,sol:M`\(2\times4\).`},
+{lvl:1,mc:1,q:M`איזו לא א"שפ חוקית?`,opts:[M`\(R_1\leftrightarrow R_3\)`,M`\(5R_2\to R_2\)`,M`\(0\cdot R_2\to R_2\)`,M`\(R_2-7R_1\to R_2\)`],ans:2,hint:M`סקלר ≠0.`,sol:M`כפל ב־0 מוחק משוואה — אסור.`},
+{lvl:2,q:M`חשב \(\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) והסדר ההפוך.`,hint:M`ימין: עמודות; שמאל: שורות.`,sol:M`\(\left(\begin{smallmatrix}2&1\\4&3\end{smallmatrix}\right)\) מול \(\left(\begin{smallmatrix}3&4\\1&2\end{smallmatrix}\right)\) ⇒ \(AB\neq BA\).`},
+{lvl:2,mc:1,q:M`דרגת \(\left(\begin{smallmatrix}1&2&0&3\\0&0&1&4\\0&0&0&0\end{smallmatrix}\right)\):`,opts:[M`1`,M`2`,M`3`,M`4`],ans:1,hint:M`מובילים.`,sol:M`2.`},
+{lvl:2,mc:1,q:M`4 נעלמים, \(\operatorname{rank}(A)=3=\operatorname{rank}[A|b]\):`,opts:[M`אין`,M`יחיד`,M`אינסוף — פרמטר 1`,M`אינסוף — 3`],ans:2,hint:M`\(n-\operatorname{rank}\).`,sol:M`חופשי אחד ⇒ אינסוף.`},
+{lvl:3,q:M`פתור \(x+y+z=6,\ 2x-y+z=3,\ x+2y-z=2\).`,hint:M`דירוג.`,sol:M`\((1,2,3)\); בדיקה בכל המשוואות ✓.`},
+{lvl:3,mc:1,q:M`הומוגנית 3 משוואות, 5 נעלמים:`,opts:[M`יתכן אין`,M`תמיד יחיד`,M`תמיד אינסוף`,M`תלוי במקדמים`],ans:2,hint:M`דרגה ≤3<5.`,sol:M`≥2 חופשיים ⇒ אינסוף.`},
+{lvl:3,q:M`כל פתרונות \(x_1+2x_2-x_3=2\) כפרטי+הומוגני.`,hint:M`חופשיים \(s,t\).`,sol:M`\(\{(2,0,0)+s(-2,1,0)+t(1,0,1)\}\).`},
+{lvl:4,q:M`דון בפתרונות \(ax+y+z=1,\ x+ay+z=1,\ x+y+az=1\) לפי \(a\).`,hint:M`מקרים \(1,-2\).`,sol:M`\(a=1\): אינסוף \(\{(1-s-t,s,t)\}\); \(a=-2\): אין; אחרת יחיד \(x=y=z=\tfrac1{a+2}\).`},
+{lvl:5,q:M`פתור \(\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)X=\left(\begin{smallmatrix}3&-5\\-9&1\end{smallmatrix}\right)\).`,hint:M`דרג \([A|B]\).`,sol:M`\(X=\left(\begin{smallmatrix}-15&11\\9&-8\end{smallmatrix}\right)\); בדיקה: עמודה 1 \((3,-9)\) ✓.`}]},
+{id:'t4',week:4,acc:'#e879f9',title:'מטריצות הפיכות',full:'המשך מטריצות ופעולות עליהן · מטריצות הפיכות',intro:'מתי אפשר "לחלק" במטריצה? משפחות מיוחדות, התנאים השקולים, והאלגוריתם שמחשב הופכית.',
+videos:[V3('uQhTuRlWMxw','מטריצה הופכית, מרחב עמודות וגרעין'),V3('XkY2DOUCWMU','למה הסדר מתהפך'),CAMPUS,HV('מטריצה הפיכה חישוב')],
+cards:[
+{ty:'def',t:'מטריצות מיוחדות',brief:M`ריבועית, אלכסונית, משולשית, סקלרית \(\alpha I\); סימטרית \(A^t=A\), אנטי \(A^t=-A\).`,math:M`A_{ij}=0\ (i\neq j)\ \mathrm{diagonal};\qquad A_{ij}=0\ (i>j)\ \mathrm{upper}`,det:M`מכפלת אלכסוניות/משולשיות מאותו סוג — אותו סוג. אנטי: אפסים באלכסון. פירוק: \(B=\tfrac{B+B^t}2+\tfrac{B-B^t}2\).`,ex:[{q:M`\(\left(\begin{smallmatrix}1&2\\2&3\end{smallmatrix}\right)\) סימטרית?`,s:M`כן.`},{q:M`פרק \(\left(\begin{smallmatrix}1&3\\1&2\end{smallmatrix}\right)\).`,s:M`\(S=\left(\begin{smallmatrix}1&2\\2&2\end{smallmatrix}\right)\), \(A=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\).`}]},
+{ty:'def',t:'מטריצה הפיכה וההופכית',brief:M`קיימת \(B\) עם \(AB=BA=I\); יחידה, \(A^{-1}\).`,math:M`AA^{-1}=A^{-1}A=I,\qquad Ax=b\Rightarrow x=A^{-1}b`,det:M`בריבועיות צד אחד מספיק. יחידות: \(B=BI=B(AC)=C\). "חילוק" = הכפלה בהופכית, עם כיוון!`,ex:[{q:M`\(\left(\begin{smallmatrix}1&-2\\0&1\end{smallmatrix}\right)\) הופכית של \(\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\)?`,s:M`כן, \(AB=I\).`},{q:M`\(A^{-1}=\left(\begin{smallmatrix}2&-1\\-1&1\end{smallmatrix}\right)\), \(b=(3,1)\): \(x\)?`,s:M`\((5,-2)\).`}]},
+{ty:'thm',t:'התנאים השקולים להפיכות',brief:M`המשפט הגדול — כל המעברים אם ורק אם.`,math:M`\operatorname{rank}(A)=n\iff\mathrm{RREF}(A)=I\iff(Ax=0\Rightarrow x=0)\iff\forall b\ \exists!x:Ax=b`,det:M`בהמשך: \(\det\neq0\), עמודות/שורות בסיס, 0 לא ע"ע, \(T_A\) איזו. המעגל: הפיכה⇒יחיד להומוגנית⇒דרגה \(n\)⇒\(I\)⇒אלמנטריות⇒הפיכה.`,ex:[{q:M`\(\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)\) הפיכה?`,s:M`לא — דרגה 1; \(A(2,-1)^t=0\).`},{q:M`לכל \(b\) יש פתרון — מה נובע?`,s:M`הפיכה, והפתרון יחיד.`}]},
+{ty:'alg',t:'חישוב הופכית בדירוג',brief:M`\([A|I]\to[I|A^{-1}]\); שורת אפסים בשמאל = לא הפיכה.`,math:M`[A|I]\ \longrightarrow\ [I|A^{-1}]`,det:M`כל א"שפ = כפל באלמנטרית; מה שנצבר מימין הוא \(A^{-1}\). בדקו \(AA^{-1}=I\).`,ex:[{q:M`הופכית \(\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)\).`,s:M`\(\left(\begin{smallmatrix}-2&1\\3/2&-1/2\end{smallmatrix}\right)\).`},{q:M`שורת אפסים בשמאל?`,s:M`דרגה < \(n\) — אין הופכית.`}]},
+{ty:'form',t:'נוסחת 2×2',brief:M`החלפת אלכסון, סימן־הופכי למשני, חלוקה בדטרמיננטה.`,math:M`\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}`,det:M`נובע מ-\(A\left(\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\right)=(ad-bc)I\). ל-\(n\ge3\) עדיף דירוג.`,ex:[{q:M`הופכית \(\left(\begin{smallmatrix}1&4\\3&15\end{smallmatrix}\right)\).`,s:M`\(\tfrac13\left(\begin{smallmatrix}15&-4\\-3&1\end{smallmatrix}\right)\).`},{q:M`מתי \(\left(\begin{smallmatrix}t&1\\-1&t\end{smallmatrix}\right)\) לא הפיכה ב-\(\mathbb{R}\)?`,s:M`אף פעם: \(t^2+1>0\).`}]},
+{ty:'prop',t:'תכונות ההופכית',brief:M`מכפלה — סדר הפוך; שחלוף וסקלר עוברים.`,math:M`(AB)^{-1}=B^{-1}A^{-1},\quad (A^t)^{-1}=(A^{-1})^t,\quad (\alpha A)^{-1}=\tfrac1\alpha A^{-1}`,det:M`"גרביים־נעליים". אזהרה: \((A+B)^{-1}\neq A^{-1}+B^{-1}\). כל הופכית = מכפלת אלמנטריות.`,ex:[{q:M`\((BA)^{-1}\)?`,s:M`\(A^{-1}B^{-1}\).`},{q:M`\(A^2=A\) והפיכה ⇒ ?`,s:M`כפל ב-\(A^{-1}\): \(A=I\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`איזו סימטרית?`,opts:[M`\(\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)\)`,M`\(\left(\begin{smallmatrix}0&2\\-2&0\end{smallmatrix}\right)\)`,M`\(\left(\begin{smallmatrix}1&3\\3&2\end{smallmatrix}\right)\)`,M`\(\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)\) לא ריבועית`],ans:2,hint:M`שיקוף אלכסון.`,sol:M`השלישית; השנייה אנטי.`},
+{lvl:1,mc:1,q:M`הופכית \(\operatorname{diag}(2,4)\):`,opts:[M`\(\operatorname{diag}(\tfrac12,\tfrac14)\)`,M`\(\operatorname{diag}(4,2)\)`,M`\(\operatorname{diag}(-2,-4)\)`,M`לא קיימת`],ans:0,hint:M`הופכים אלכסון.`,sol:M`מכפלה \(=I\).`},
+{lvl:2,q:M`הופכית \(\left(\begin{smallmatrix}3&5\\1&2\end{smallmatrix}\right)\) + בדיקה.`,hint:M`\(\det=1\).`,sol:M`\(\left(\begin{smallmatrix}2&-5\\-1&3\end{smallmatrix}\right)\); \(AA^{-1}=I\) ✓.`},
+{lvl:2,mc:1,q:M`\((AB)^{-1}\) =`,opts:[M`\(A^{-1}B^{-1}\)`,M`\(B^{-1}A^{-1}\)`,M`\((BA)^{-1}\)`,M`\(A^{-1}+B^{-1}\)`],ans:1,hint:M`סדר הפוך.`,sol:M`\((AB)(B^{-1}A^{-1})=I\).`},
+{lvl:2,mc:1,q:M`\(AB=0\) ריבועיות ⇒ בהכרח:`,opts:[M`\(A=0\) או \(B=0\)`,M`שתיהן 0`,M`לפחות אחת לא הפיכה`,M`שתיהן הפיכות`],ans:2,hint:M`אחרת כפול בהופכיות.`,sol:M`אחרת \(B=A^{-1}0=0\) סתירה; דוגמה: \(\operatorname{diag}(1,0)\operatorname{diag}(0,1)=0\).`},
+{lvl:3,q:M`הופכית \(\left(\begin{smallmatrix}1&0&1\\0&1&1\\1&1&0\end{smallmatrix}\right)\).`,hint:M`\([A|I]\).`,sol:M`\(\tfrac12\left(\begin{smallmatrix}1&-1&1\\-1&1&1\\1&1&-1\end{smallmatrix}\right)\).`},
+{lvl:3,q:M`פתור \(XA=I\), \(A=\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)\).`,hint:M`כפל מימין!`,sol:M`\(X=A^{-1}\); \(A^{-1}B\) פותרת \(AX=B\) — לא זו.`},
+{lvl:4,mc:1,q:M`\(A^2-3A+2I=0\) ⇒`,opts:[M`\(A\in\{I,2I\}\)`,M`הפיכה, \(A^{-1}=\tfrac{3I-A}2\)`,M`לא הפיכה`,M`\(A=0\)`],ans:1,hint:M`\(A(3I-A)=2I\).`,sol:M`הפיכה עם הנוסחה; \(\operatorname{diag}(1,2)\) מקיימת בלי להיות \(\pm\).`},
+{lvl:4,q:M`הוכח: \(A,B\) הפיכות ⇒ \(AB\) הפיכה; ו-\(A\) הפיכה ⇒ \(A^t\) הפיכה.`,hint:M`מועמד + שחלוף הזהות.`,sol:M`\((AB)(B^{-1}A^{-1})=I\) משני הצדדים; \(I=(AA^{-1})^t=(A^{-1})^tA^t\). ∎`},
+{lvl:5,q:M`מצא \(X\neq0\) עם \(X^2=0\); למה \(\det X=0\)?`,hint:M`משולשית אפס־אלכסון.`,sol:M`\(X=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\); \((\det X)^2=\det(X^2)=0\).`}]},
+{id:'t5',week:5,acc:'#fbbf24',title:'דטרמיננטות',full:'דטרמיננטות',intro:'מספר אחד שמסכם מטריצה: הפיכות, שטח/נפח, וקרמר. חישוב יעיל עם תכונות ופיתוח.',lab:{kind:'mat',preset:'shear',focus:'det'},
+videos:[V3('Ip3X9LOh2dk','הדטרמיננטה — שינוי שטח'),V3('jBsC34PxzoM','כלל קרמר'),CAMPUS,HV('דטרמיננטה פיתוח לפי שורה')],
+cards:[
+{ty:'def',t:'הגדרת הדטרמיננטה',brief:M`\(\det I=1\); כפל שורה ב-\(c\) מכפיל ב-\(c\); הוספת כפולה לא משנה; החלפה הופכת סימן.`,math:M`\det(I)=1`,det:M`דירוג עד משולשית + מעקב = חישוב. סקלר יוצא משורה אחת: \(\det(cA)=c^n\det A\). הסימן = אוריינטציה.`,ex:[{q:M`\(\det A=5\), \(A\in M_3\): \(\det(2A)\)?`,s:M`\(8\cdot5=40\).`},{q:M`החלפה ואז כפל שורה ב־3?`,s:M`פי \(-3\).`}]},
+{ty:'form',t:'דטרמיננטה 2×2',brief:M`אלכסון ראשי פחות משני; \(|\det|\) = שטח המקבילית.`,math:M`\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc`,det:M`\(\det=0\) אם ורק אם הווקטורים קו־ליניאריים. הסימן: כיוון הסיבוב מהראשון לשני.`,ex:[{q:M`\(\det\left(\begin{smallmatrix}1&-3\\4&7\end{smallmatrix}\right)\)?`,s:M`\(7+12=19\).`},{q:M`שטח מקבילית \((2,0),(1,3)\)?`,s:M`\(6\).`}]},
+{ty:'form',t:'פיתוח לפי שורה/עמודה',brief:M`סכום איברים × מינור × סימן שחמט; בחרו שורה עם אפסים.`,math:M`\det A=\sum_j(-1)^{i+j}a_{ij}\det(M_{ij})=\sum_i(-1)^{i+j}a_{ij}\det(M_{ij})`,det:M`\(M_{ij}\) = המטריצה בלי שורה \(i\) ועמודה \(j\). אפשר לייצר אפסים בא"שפ לפני הפיתוח.`,ex:[{q:M`\(\det\left(\begin{smallmatrix}1&2&3\\0&0&1\\4&5&6\end{smallmatrix}\right)\) לפי שורה 2.`,s:M`\(-\det\left(\begin{smallmatrix}1&2\\4&5\end{smallmatrix}\right)=3\).`},{q:M`פיתוח \(\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\) עמודה 1.`,s:M`\(ad-bc\) ✓.`}]},
+{ty:'prop',t:'משולשית ושורות אפס',brief:M`משולשית/אלכסונית: מכפלת האלכסון. שורת אפסים / שורות פרופורציוניות ⇒ 0.`,math:M`\det\begin{pmatrix}d_1&*&*\\0&d_2&*\\0&0&d_3\end{pmatrix}=d_1d_2d_3`,det:M`שורת אפסים: כפל ב־2 לא משנה מטריצה אך מכפיל det ⇒ \(\det=0\).`,ex:[{q:M`\(\det\left(\begin{smallmatrix}2&5&9\\0&-1&4\\0&0&3\end{smallmatrix}\right)\)?`,s:M`\(-6\).`},{q:M`למה \(\det\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)=0\)?`,s:M`שורות פרופורציוניות.`}]},
+{ty:'thm',t:'כפליות, שחלוף, הופכית',brief:M`הדטרמיננטה מכבדת כפל ושחלוף.`,math:M`\det(AB)=\det A\det B,\quad \det(A^t)=\det A,\quad \det(A^{-1})=\tfrac1{\det A}`,det:M`מסקנה: למטריצות דומות אותה דטרמיננטה.`,ex:[{q:M`\(\det A=2,\det B=-3\): \(\det(AB^t)\)?`,s:M`\(-6\).`},{q:M`\(\det A=4\): \(\det(A^{-1}),\det(A^2)\)?`,s:M`\(\tfrac14,16\).`}]},
+{ty:'thm',t:'הפיכה ⇔ det≠0',brief:M`קריטריון מספרי להפיכות — בלי דירוג.`,math:M`\det A\neq0\iff A\ \mathrm{invertible}`,det:M`הפיכה⇒מכפלת אלמנטריות≠0; det≠0⇒אין שורת אפסים בדירוג⇒\(I\).`,ex:[{q:M`\(\left(\begin{smallmatrix}1&5\\3&15\end{smallmatrix}\right)\) הפיכה?`,s:M`לא, \(\det=0\).`},{q:M`\(\left(\begin{smallmatrix}t&2\\2&t\end{smallmatrix}\right)\) סינגולרית מתי?`,s:M`\(t=\pm2\).`}]},
+{ty:'form',t:'כלל קרמר',brief:M`\(A\) הפיכה: כל רכיב = מנת דטרמיננטות עם החלפת עמודה.`,math:M`x_j=\frac{\det(\tilde A_j)}{\det A},\qquad \tilde A_j=[A_1\cdots b\cdots A_n]`,det:M`נוח ל-2×2/3×3; לגדולות — דירוג. הוכחה: ליניאריות בעמודה, עמודות כפולות מתאפסות.`,ex:[{q:M`קרמר: \(2x+y=5,\ x-y=1\).`,s:M`\(\det=-3\); \(x=2,y=1\).`},{q:M`מתי לא שימושי?`,s:M`\(\det A=0\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`\(\det\left(\begin{smallmatrix}4&2\\3&1\end{smallmatrix}\right)\) =`,opts:[M`10`,M`\(-2\)`,M`2`,M`\(-10\)`],ans:1,hint:M`ראשי−משני.`,sol:M`\(4-6=-2\).`},
+{lvl:1,mc:1,q:M`\(\det\left(\begin{smallmatrix}3&7&1\\0&2&5\\0&0&-1\end{smallmatrix}\right)\) =`,opts:[M`6`,M`\(-6\)`,M`0`,M`11`],ans:1,hint:M`משולשית.`,sol:M`\(-6\).`},
+{lvl:2,q:M`\(\det\left(\begin{smallmatrix}1&2&3\\4&5&6\\7&8&10\end{smallmatrix}\right)\).`,hint:M`א"שפ ואז משולשית.`,sol:M`משולשית \(\left(\begin{smallmatrix}1&2&3\\0&-3&-6\\0&0&1\end{smallmatrix}\right)\) ⇒ \(-3\).`},
+{lvl:2,mc:1,q:M`\(\det A=3,A\in M_3\): \(\det(-2A)\)?`,opts:[M`\(-6\)`,M`6`,M`\(-24\)`,M`24`],ans:2,hint:M`\(c^n\).`,sol:M`\(-8\cdot3=-24\).`},
+{lvl:2,mc:1,q:M`החלפת שתי שורות:`,opts:[M`לא משנה`,M`הופכת סימן`,M`מאפסת`,M`מכפילה ב־2`],ans:1,hint:M`תכונת הגדרה.`,sol:M`סימן מתהפך.`},
+{lvl:3,q:M`לאיזה \(a\) המטריצה \(\left(\begin{smallmatrix}a&1&1\\1&a&1\\1&1&a\end{smallmatrix}\right)\) לא הפיכה?`,hint:M`\(\det=0\).`,sol:M`\((a-1)^2(a+2)=0\Rightarrow a=1,-2\).`},
+{lvl:3,q:M`קרמר: \(x+2y=4,\ 3x-y=5\).`,hint:M`\(\det=-7\).`,sol:M`\(x=2,y=1\).`},
+{lvl:3,mc:1,q:M`\(\det A=0,\det B=5\): \(\det(AB)\)?`,opts:[M`5`,M`0`,M`לא ניתן`,M`25`],ans:1,hint:M`כפליות.`,sol:M`0.`},
+{lvl:4,q:M`\(\det\left(\begin{smallmatrix}1&2&3&4\\0&1&5&6\\2&0&1&3\\1&1&0&1\end{smallmatrix}\right)\).`,hint:M`אפס עמודה 1, פתח.`,sol:M`\(=7\) (פיתוח + \(\det\left(\begin{smallmatrix}15&19\\2&3\end{smallmatrix}\right)=7\)).`},
+{lvl:5,q:M`הוכח: אנטי־סימטרית מסדר אי־זוגי לא הפיכה. ולזוגי?`,hint:M`\(\det(-A)=(-1)^n\det A\).`,sol:M`\(\det A=-\det A\Rightarrow0\). לזוגי לא נכון: \(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\), \(\det=1\).`}]},
+{id:'t6',week:6,acc:'#2dd4bf',title:'מרחבים וקטוריים, פרישה ותלות',full:'מרחבים וקטוריים, כולל פרישה ותלות ליניארית',intro:'הקפיצה המופשטת: כל אוסף עם חיבור וכפל בסקלר שמקיים אקסיומות. פרישה, תלות, בסיס ומימד.',
+videos:[V3('k7RM-ot2NWY','צירופים ליניאריים, פרישה ובסיס'),V3('TgKwz5Ikpc8','מרחבים וקטוריים מופשטים'),CAMPUS,HV('מרחבים וקטוריים בסיס וממד')],
+cards:[
+{ty:'def',t:'מרחב וקטורי',brief:M`חיבור וכפל בסקלר עם סגירות, חילוף/קיבוץ, אפס, נגדי, \(1v=v\), פילוגים.`,math:M`\alpha(\beta v)=(\alpha\beta)v,\quad \alpha(v+w)=\alpha v+\alpha w,\quad (\alpha+\beta)v=\alpha v+\beta v`,det:M`דוגמאות: \(F^n\), \(M_{m\times n}\), \(P_n\) (מימד \(n+1\)), \(F[x]\) (אינסופי). נובע: \(0v=0_V\), \((-1)v=-v\).`,ex:[{q:M`\(P_2(\mathbb{R})\) מ"ו? מימד?`,s:M`כן; בסיס \(\{1,x,x^2\}\), מימד 3.`},{q:M`הוכח \(0v=0_V\).`,s:M`\(0v=(0+0)v=0v+0v\); הוספת נגדי ⇒ \(0_V=0v\).`}]},
+{ty:'def',t:'תת־מרחב',brief:M`קריטריון: \(0_V\in W\), סגור לחיבור ולסקלר.`,math:M`0_V\in W,\quad w_1+w_2\in W,\quad \alpha w\in W`,det:M`שאר האקסיומות נורשות; נגדי = \((-1)w\). ישר/מישור דרך הראשית — כן; אחרת — לא. פתרונות הומוגנית — תמיד.`,ex:[{q:M`\(y=2x+1\) תת־מרחב?`,s:M`לא — אין אפס.`},{q:M`\(x+y+z=0\)?`,s:M`כן — הומוגנית.`}]},
+{ty:'def',t:'צירוף ליניארי ו-Span',brief:M`Span = כל הצירופים; תת־המרחב הקטן ביותר שמכיל.`,math:M`\operatorname{Span}(v_1,\dots,v_k)=\{\textstyle\sum\alpha_iv_i\}`,det:M`שייכות = פתרון מערכת \(\sum x_iv_i=w\). וקטור אחד ≠0: ישר; שניים בת"ל: מישור.`,ex:[{q:M`\((4,2)\in\operatorname{Span}((1,1),(2,0))\)?`,s:M`כן: \(2(1,1)+(2,0)\).`},{q:M`\(\operatorname{Span}((1,0),(2,0))\)?`,s:M`ציר ה־\(x\).`}]},
+{ty:'def',t:'תלות / אי־תלות ליניארית',brief:M`ת"ל: צירוף לא־טריוויאלי מתאפס. בת"ל: רק כל־אפס.`,math:M`\textstyle\sum\alpha_iv_i=0\ \Rightarrow\ \alpha_i=0\ \forall i`,det:M`שקול: אחד הוא צירוף של האחרים. בדיקה: דירוג מטריצת עמודות, \(Ax=0\). יותר מ-\(n\) ב-\(F^n\) ⇒ ת"ל.`,ex:[{q:M`\((1,2,3),(3,6,9)\)?`,s:M`ת"ל — פרופורציוניים.`},{q:M`\((1,0),(0,1)\)?`,s:M`בת"ל.`}]},
+{ty:'def',t:'בסיס ומימד',brief:M`בסיס = בת"ל + פורש. כל הבסיסים שווי גודל = המימד.`,math:M`\dim F^n=n,\quad \dim M_{m\times n}=mn,\quad \dim P_n=n+1`,det:M`כל וקטור נכתב ביחידות. בסיס סטנדרטי \(e_i\). ל-\(\{0\}\): בסיס ריק, מימד 0.`,ex:[{q:M`בסיס ומימד לסימטריות \(2\times2\).`,s:M`\(\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right),\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right),\left(\begin{smallmatrix}0&0\\0&1\end{smallmatrix}\right)\); מימד 3.`},{q:M`בסיס \(P_2\)?`,s:M`\(\{1,x,x^2\}\), מימד 3.`}]},
+{ty:'thm',t:'משפט "שלישי חינם"',brief:M`במימד \(n\): שניים מ{בת"ל, פורשת, \(n\) וקטורים} ⇒ השלישי.`,math:M`|S|=n:\quad \mathrm{independent}\iff\mathrm{spans}\iff\mathrm{basis}`,det:M`חוסך עבודה: עם \(n\) וקטורים בודקים תכונה אחת (\(\det\neq0\) או דרגה \(n\)). יחזור להעתקות.`,ex:[{q:M`3 וקטורים ב-\(\mathbb{R}^3\), \(\det\neq0\)?`,s:M`בסיס — שלישי חינם.`},{q:M`4 בת"ל ב-\(\mathbb{R}^3\)?`,s:M`לא אפשרי.`}]},
+{ty:'def',t:'שלושת המרחבים של מטריצה',brief:M`\(N(A)\) פתרונות, \(\operatorname{Col}(A)\) עמודות, \(\operatorname{Row}(A)\) שורות.`,math:M`\operatorname{Row}(S(A))=\operatorname{Row}(A)`,det:M`בסיס ל־Row: שורות לא־אפסיות מדורגות. ל־Col: עמודות מקוריות בעמודות מוביל (דירוג משנה Col!). ל־N: וקטורי הפרמטרים.`,ex:[{q:M`בסיס \(N((1\ 1\ 1))\).`,s:M`\(\{(-1,1,0),(-1,0,1)\}\), מימד 2.`},{q:M`\(\operatorname{Col}(I_n)\)?`,s:M`כל \(F^n\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`איזו תת־מרחב של \(\mathbb{R}^2\)?`,opts:[M`\(x+y=1\)`,M`\(y=3x\)`,M`\(x\ge0\)`,M`\(xy=0\)`],ans:1,hint:M`אפס + סגירות.`,sol:M`הישר דרך הראשית; האחרים נכשלים.`},
+{lvl:1,mc:1,q:M`\(\dim M_{2\times3}\) =`,opts:[M`5`,M`6`,M`3`,M`2`],ans:1,hint:M`משבצות.`,sol:M`6.`},
+{lvl:2,q:M`\((1,2,3)\in\operatorname{Span}((1,0,1),(0,1,1))\)?`,hint:M`פתור מערכת.`,sol:M`כן: \((1,0,1)+2(0,1,1)\).`},
+{lvl:2,mc:1,q:M`\((1,2),(2,4),(0,1)\) ב-\(\mathbb{R}^2\):`,opts:[M`בת"ל`,M`ת"ל`,M`בסיס`,M`לא ניתן`],ans:1,hint:M`3>2.`,sol:M`ת"ל (גם \((2,4)=2(1,2)\)).`},
+{lvl:2,q:M`האם \(\{(1,1,0),(0,1,1),(1,0,1)\}\) בת"ל?`,hint:M`דטרמיננטה.`,sol:M`\(\det=2\neq0\) ⇒ בת"ל ובסיס.`},
+{lvl:3,q:M`בסיס ומימד ל-\(x+y=0,\ z-w=0\) ב-\(\mathbb{R}^4\).`,hint:M`2 חופשיים.`,sol:M`\(\{(1,-1,0,0),(0,0,1,1)\}\), מימד 2.`},
+{lvl:3,q:M`חלץ בסיס ל-\(\operatorname{Span}((1,0,1),(2,1,3),(1,1,2))\).`,hint:M`דירוג עמודות.`,sol:M`מובילים 1,2 ⇒ \(\{(1,0,1),(2,1,3)\}\); השלישי = הפרשם.`},
+{lvl:4,mc:1,q:M`\(W=\{p\in P_2\mid p(1)=0\}\): \(\dim W\)?`,opts:[M`1`,M`2`,M`3`,M`0`],ans:1,hint:M`תנאי אחד.`,sol:M`\(3-1=2\); בסיס \(\{x-1,x^2-1\}\).`},
+{lvl:4,q:M`\(v_1,v_2\) בת"ל ⇒ \(\{v_1+v_2,v_1-v_2\}\) בת"ל.`,hint:M`צירוף מתאפס.`,sol:M`\((\alpha+\beta)v_1+(\alpha-\beta)v_2=0\Rightarrow\alpha=\beta=0\). ∎`},
+{lvl:5,q:M`בסיס ל-\(N(A)\), \(A=\left(\begin{smallmatrix}1&1&0&-1\\0&1&1&1\\1&2&1&0\end{smallmatrix}\right)\); מימד בלי לפתור.`,hint:M`שורה 3=1+2.`,sol:M`דרגה 2 ⇒ מימד 2; בסיס \(\{(1,-1,1,0),(2,-1,0,1)\}\).`}]},
+{id:'t7',week:7,acc:'#a78bfa',title:'קואורדינטות ותתי־מרחבים',full:'וקטורי קואורדינטות · תתי־מרחבים: סכום וחיתוך',intro:'תרגום מרחב מופשט ל-\(F^n\) עם בסיס סדור; חיבור וחיתוך תתי־מרחבים ונוסחת המימדים.',
+videos:[V3('P2LTAUO1TdA','החלפת בסיס וקואורדינטות'),V3('k7RM-ot2NWY','פרישה — תזכורת'),CAMPUS,HV('סכום וחיתוך תתי מרחבים')],
+cards:[
+{ty:'def',t:'בסיס סדור ווקטור קואורדינטות',brief:M`הסדר חשוב! המקדמים היחידים של \(v\) בבסיס = \([v]_B\).`,math:M`v=\textstyle\sum\alpha_iv_i,\qquad [v]_B=(\alpha_1,\dots,\alpha_n)^t`,det:M`חישוב: דירוג \([v_1\cdots v_n|v]\). בבסיס סטנדרטי \([v]_E=v\).`,ex:[{q:M`\(B=((1,1),(1,-1))\): \([(3,1)]_B\)?`,s:M`\((2,1)\).`},{q:M`\(B=(1,x,x^2)\): \([3+2x-x^2]_B\)?`,s:M`\((3,2,-1)\).`}]},
+{ty:'prop',t:'הקואורדינטות — מילון ליניארי',brief:M`שומרות חיבור וסקלר ⇒ מעבירות תל"ל/פרישה/בסיס ל-\(F^n\).`,math:M`[v+w]_B=[v]_B+[w]_B,\quad [\alpha v]_B=\alpha[v]_B`,det:M`בודקים תכונות במרחב מופשט דרך קואורדינטות ודירוג.`,ex:[{q:M`\(\{1+x,1-x\}\) בסיס ל-\(P_1\)?`,s:M`קואורדינטות \((1,1),(1,-1)\), \(\det=-2\neq0\) ⇒ כן.`},{q:M`\([v]_B=(1,2),[w]_B=(0,-1)\): \([v+2w]_B\)?`,s:M`\((1,0)\).`}]},
+{ty:'def',t:'חיתוך תתי־מרחבים',brief:M`\(W_1\cap W_2\) — תמיד תת־מרחב (לא האיחוד!).`,math:M`W_1\cap W_2=\{v\mid v\in W_1\ \wedge\ v\in W_2\}`,det:M`משוואות: מאחדים. Span: פותרים \(\sum\alpha w=\sum\beta u\).`,ex:[{q:M`\(x+y+z=0\) ∩ \(x-y=0\).`,s:M`\(\operatorname{Span}((1,1,-2))\).`},{q:M`שני ישרים שונים ב-\(\mathbb{R}^2\)?`,s:M`\(\{0\}\).`}]},
+{ty:'def',t:'סכום תתי־מרחבים',brief:M`\(W_1+W_2=\{w_1+w_2\}=\operatorname{Span}(W_1\cup W_2)\).`,math:M`W_1+W_2=\operatorname{Span}(W_1\cup W_2)`,det:M`האיחוד עצמו בד"כ לא תת־מרחב (\((1,0)+(0,1)\)). בסיס: דירוג כל היוצרים.`,ex:[{q:M`ציר \(x\) + ציר \(y\)?`,s:M`\(\mathbb{R}^2\).`},{q:M`\(\operatorname{Span}((1,1),(2,2))+\operatorname{Span}((1,0))\)?`,s:M`\(\mathbb{R}^2\).`}]},
+{ty:'thm',t:'נוסחת המימדים',brief:M`מימד הסכום = סכום המימדים − מימד החיתוך.`,math:M`\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)`,det:M`הוכחה: בסיס לחיתוך, משלימים לכל צד; האיחוד בסיס לסכום.`,ex:[{q:M`שני מישורים שונים ב-\(\mathbb{R}^3\): חיתוך?`,s:M`\(3=2+2-\dim\cap\Rightarrow1\) — ישר.`},{q:M`מימדים 3,2 ב-\(\mathbb{R}^4\): טווח חיתוך?`,s:M`\([1,2]\).`}]},
+{ty:'alg',t:'בסיס לסכום ולחיתוך',brief:M`דירוג אחד של כל היוצרים: מובילים ⇒ סכום; פתרונות הומוגנית ⇒ חיתוך.`,math:M`[\,w_1\cdots w_m\,|\,u_1\cdots u_k\,]\ \longrightarrow\ \mathrm{RREF}`,det:M`מספר הפרמטרים = מימד החיתוך; מציבים חזרה באגף אחד.`,ex:[{q:M`\(W_1=\operatorname{Span}((1,1,0),(0,1,1))\), \(W_2=\operatorname{Span}((1,0,-1))\): חיתוך?`,s:M`\(=W_2\), מימד 1.`},{q:M`מימד הסכום?`,s:M`\(2+1-1=2\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`\(B=((1,0),(1,1))\): \([(2,3)]_B\)?`,opts:[M`\((2,3)\)`,M`\((-1,3)\)`,M`\((3,-1)\)`,M`\((1,3)\)`],ans:1,hint:M`\(\beta=3\).`,sol:M`\(\alpha=-1\).`},
+{lvl:1,mc:1,q:M`חיתוך תתי־מרחבים:`,opts:[M`לפעמים לא`,M`תמיד תת־מרחב`,M`תמיד \{0\}`,M`שווה לאחד מהם`],ans:1,hint:M`ירושה.`,sol:M`תמיד.`},
+{lvl:2,q:M`\(B=(1+x,1-x)\): \([4+2x]_B\).`,hint:M`השוואת מקדמים.`,sol:M`\((3,1)\).`},
+{lvl:2,mc:1,q:M`מימדים 2,2, סכום 3 ⇒ חיתוך:`,opts:[M`0`,M`1`,M`2`,M`3`],ans:1,hint:M`נוסחה.`,sol:M`1.`},
+{lvl:2,q:M`סכום \(\operatorname{Span}((1,0,1),(0,1,1))+\operatorname{Span}((1,1,2))\).`,hint:M`תלות.`,sol:M`השלישי = סכום הראשונים ⇒ הסכום = הראשון, מימד 2.`},
+{lvl:3,q:M`חיתוך \(x+y+z=0\), \(x+2y+3z=0\).`,hint:M`מערכת מאוחדת.`,sol:M`\(\{(1,-2,1)\}\), מימד 1.`},
+{lvl:3,mc:1,q:M`שני ישרים שונים ב-\(\mathbb{R}^3\): מימד סכום?`,opts:[M`1`,M`2`,M`3`,M`תלוי`],ans:1,hint:M`חיתוך 0.`,sol:M`2 — מישור.`},
+{lvl:4,q:M`\(\mathbb{R}^4\): \(W_1=\operatorname{Span}((1,1,0,0),(0,1,1,0))\), \(W_2=\operatorname{Span}((0,0,1,1),(1,0,0,1))\). בסיסים לסכום ולחיתוך.`,hint:M`דירוג מאוחד.`,sol:M`סכום: 3 הראשונים (דרגה 3); חיתוך \(\{(1,0,-1,0)\}\); \(3=2+2-1\) ✓.`},
+{lvl:4,q:M`הוכח: \(W_1\cup W_2\) תת־מרחב אם ורק אם אחד מוכל בשני.`,hint:M`\(w_1+w_2\).`,sol:M`אחרת הסכום חייב להיות באחד מהם ⇒ השני בפנים — סתירה. ∎`},
+{lvl:5,q:M`\(\dim W_1+\dim W_2>n\) ⇒ חיתוך ≠\{0\}. הדגם.`,hint:M`נוסחה + חסם \(n\).`,sol:M`\(\dim\cap\ge\dim W_1+\dim W_2-n>0\). דוגמה: \(z=0,y=0\) ⇒ ציר \(x\).`}]},
+{id:'t8',week:8,acc:'#f472b6',title:'משפט הדרגה והעתקות ליניאריות',full:'תתי־מרחבים · נוסחת המימד · העתקות ליניאריות',intro:'משפט הדרגה סוגר את מעגל המימדים; העתקות — פונקציות ששומרות מבנה ליניארי.',
+videos:[V3('kYB8IZa5AuE','העתקות ליניאריות ומטריצות'),V3('v8VSDg_WQlA','בין מימדים שונים'),CAMPUS,HV('העתקות ליניאריות')],
+cards:[
+{ty:'thm',t:'משפט הדרגה',brief:M`מימד שורות = מימד עמודות = דרגה; פתרונות + דרגה = עמודות.`,math:M`\dim\operatorname{Row}=\dim\operatorname{Col}=\operatorname{rank},\qquad \dim N(A)+\operatorname{rank}(A)=n`,det:M`עמודות "ציר" או "חופשיות"; החופשיות = הפרמטרים. הגרסה המטריציונית של נוסחת המימד.`,ex:[{q:M`\(A\in M_{3\times5}\), דרגה 2: \(\dim N\)?`,s:M`3.`},{q:M`\(A\in M_4\), \(N=\{0\}\): דרגה?`,s:M`4 — הפיכה.`}]},
+{ty:'def',t:'העתקה ליניארית',brief:M`שומרת חיבור וסקלר; \(T(0)=0\) — כלי הפרכה.`,math:M`T(u+v)=T(u)+T(v),\qquad T(\alpha v)=\alpha T(v)`,det:M`שקול: שומרת כל צירוף. דוגמאות: \(T_A\), שחלוף, גזירה, הצבה. לא: \(x+1\), \(x^2\), נורמה.`,ex:[{q:M`\(T(x,y)=(x+y,2x)\) ליניארית?`,s:M`כן — \(T_A\), \(A=\left(\begin{smallmatrix}1&1\\2&0\end{smallmatrix}\right)\).`},{q:M`\(f(x)=x^2\)?`,s:M`לא: \(f(2)\neq2f(1)\).`}]},
+{ty:'thm',t:'משפט ההגדרה',brief:M`ערכים על בסיס קובעים ליניארית יחידה.`,math:M`T(\textstyle\sum\alpha_iv_i)=\textstyle\sum\alpha_iw_i`,det:M`קבוצה תלויה: עקביות יחסי תלות נדרשת; לא פורשת: אינסוף הארכות.`,ex:[{q:M`\(T(1,1)=(1,2),T(1,-1)=(3,0)\): נוסחה.`,s:M`\(T(x,y)=(2x-y,x+y)\).`},{q:M`\(T(1,0)=(1,1),T(2,0)=(0,0)\)?`,s:M`סתירה — לא קיימת.`}]},
+{ty:'def',t:'העתקת מטריצה \(T_A\)',brief:M`כל ליניארית \(F^n\to F^m\) היא \(Ax\); עמודות = \(T(e_j)\).`,math:M`A=[\,T(e_1)\ \cdots\ T(e_n)\,]`,det:M`הדרך המהירה למצוא מטריצה מנוסחה. גיאומטרית: מעוותת רשת, שומרת ראשית ומקביליות.`,ex:[{q:M`\(T(x,y,z)=(x+2y,y-z)\): \(A\).`,s:M`\(\left(\begin{smallmatrix}1&2&0\\0&1&-1\end{smallmatrix}\right)\).`},{q:M`סיבוב \(90^\circ\)?`,s:M`\(\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\).`}]},
+{ty:'def',t:'פעולות והרכבה',brief:M`סכום/סקלר ליניאריים; הרכבה ליניארית, לא קומוטטיבית.`,math:M`(S\circ T)(v)=S(T(v))`,det:M`אוסף הליניאריות \(V\to W\) — מרחב וקטורי! הרכבה = המקבילה לכפל מטריצות.`,ex:[{q:M`\(T(x,y)=(x+y,x-y)\), \(S(x,y)=(2x,3y)\): \(S\circ T\).`,s:M`\((2x+2y,3x-3y)\).`},{q:M`מתחלפות?`,s:M`לא.`}]},
+{ty:'prop',t:'הרכבה = כפל מטריצות',brief:M`באותו סדר כמו ההרכבה.`,math:M`T_A\circ T_B=T_{AB},\qquad (T_A)^{-1}=T_{A^{-1}}`,det:M`מסביר את הגדרת הכפל ואת \((AB)^{-1}=B^{-1}A^{-1}\).`,ex:[{q:M`סיבוב \(90^\circ\) פעמיים?`,s:M`\(-I\) — \(180^\circ\).`},{q:M`\([S]=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right),[T]=\left(\begin{smallmatrix}2&0\\0&3\end{smallmatrix}\right)\): \([S\circ T]\).`,s:M`\(\left(\begin{smallmatrix}2&3\\0&3\end{smallmatrix}\right)\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`\(A\in M_{4\times7}\), דרגה 3: \(\dim N\)?`,opts:[M`1`,M`3`,M`4`,M`7`],ans:2,hint:M`\(n-r\).`,sol:M`4.`},
+{lvl:1,mc:1,q:M`איזו ליניארית \(\mathbb{R}\to\mathbb{R}\)?`,opts:[M`\(x+2\)`,M`\(-3x\)`,M`\(x^2\)`,M`\(|x|\)`],ans:1,hint:M`\(cx\).`,sol:M`רק \(-3x\).`},
+{lvl:2,q:M`\(T(e_1)=(2,1),T(e_2)=(0,-1)\): \(T(3,-2)\) ומטריצה.`,hint:M`ליניאריות.`,sol:M`\((6,5)\); \(A=\left(\begin{smallmatrix}2&0\\1&-1\end{smallmatrix}\right)\).`},
+{lvl:2,mc:1,q:M`\(T(0)\neq0\) ⇒`,opts:[M`ליניארית הפיכה`,M`לא ליניארית`,M`ליניארית לא חח"ע`,M`לא ניתן`],ans:1,hint:M`\(T(0)=0\) הכרחי.`,sol:M`הפרכה מיידית.`},
+{lvl:2,q:M`הוכח \(D:P_2\to P_2\) ליניארית; חשב \(D(2-3x+5x^2)\).`,hint:M`כללי גזירה.`,sol:M`\((p+q)'=p'+q'\) וכו'; \(-3+10x\).`},
+{lvl:3,q:M`קיימת \(T\) עם \(T(1,1,0)=(1,2),T(0,1,1)=(2,1),T(1,2,1)=(3,3)\)?`,hint:M`יחס תלות.`,sol:M`השלישי = סכום; הפלטים עקביים ⇒ אינסוף העתקות.`},
+{lvl:3,q:M`\(T(1,2)=(3,1),T(2,1)=(0,2)\): נוסחה.`,hint:M`הבע בבסיס.`,sol:M`\(T(x,y)=(2y-x,x)\).`},
+{lvl:3,mc:1,q:M`\(T,S\) ליניאריות ⇒ בהכרח:`,opts:[M`מתחלפות`,M`\(S\circ T\) ליניארית`,M`\(S+T\) לא`,M`\(T^2=I\)`],ans:1,hint:M`הרכבה שומרת צירופים.`,sol:M`ליניארית; קומוטטיביות לא.`},
+{lvl:4,q:M`הוכח: אוסף הליניאריות \(V\to W\) מ"ו; מה האפס?`,hint:M`סגירות + ירושה.`,sol:M`פעולות נקודתיות; אפס = העתקת האפס. ∎`},
+{lvl:5,q:M`\(T(1,1,1)=(1,0,0),T(1,1,0)=(0,1,0),T(1,0,0)=(0,0,1)\): נוסחה ומטריצה.`,hint:M`הפרשים = \(e_i\).`,sol:M`\(T(x,y,z)=(z,y-z,x-y+z)\); \(A=\left(\begin{smallmatrix}0&0&1\\0&1&-1\\1&-1&1\end{smallmatrix}\right)\).`}]},
+{id:'t9',week:9,acc:'#4ade80',title:'גרעין, תמונה ואיזומורפיזם',full:'גרעין ותמונה · נוסחת המימד להעתקות · איזומורפיזמים',intro:'מה נמחץ לאפס (גרעין), מה מושג (תמונה), והנוסחה שמחברת. איזומורפיזם = אותו מרחב בתחפושת.',
+videos:[V3('uQhTuRlWMxw','גרעין ומרחב עמודות'),V3('TgKwz5Ikpc8','איזומורפיזם'),CAMPUS,HV('גרעין ותמונה נוסחת המימד')],
+cards:[
+{ty:'def',t:'גרעין ותמונה',brief:M`גרעין ⊆ תחום; תמונה ⊆ טווח; שניהם תתי־מרחבים.`,math:M`\operatorname{Ker}T=\{v\mid T(v)=0\},\qquad \operatorname{Im}T=\{T(v)\}`,det:M`הגרעין מודד מחיקה; התמונה — השגה. שימו לב באיזה מרחב כל אחד חי!`,ex:[{q:M`\(T(x,y)=(x+y,0)\).`,s:M`Ker = \(\operatorname{Span}((1,-1))\); Im = ציר \(x\).`},{q:M`זהות?`,s:M`Ker \{0\}, Im = \(V\).`}]},
+{ty:'prop',t:'התרגום למטריצות',brief:M`Ker = \(N(A)\), Im = \(\operatorname{Col}(A)\); תמונה = Span של תמונות בסיס.`,math:M`\operatorname{Ker}T_A=N(A),\quad \operatorname{Im}T_A=\operatorname{Col}(A),\quad \operatorname{Im}T=\operatorname{Span}(T(v_i))`,det:M`בסיס לתמונה: עמודות מוביל מקוריות.`,ex:[{q:M`\(A=\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)\).`,s:M`Ker \(\operatorname{Span}((-2,1))\); Im \(\operatorname{Span}((1,2))\).`},{q:M`\(D:P_2\): בסיס תמונה.`,s:M`\(\{1,2x\}\) ⇒ \(P_1\).`}]},
+{ty:'thm',t:'חח"ע ⇔ גרעין טריוויאלי',brief:M`כלי הבדיקה המרכזי.`,math:M`T\ \mathrm{injective}\iff\operatorname{Ker}T=\{0\}`,det:M`\(T(v_1)=T(v_2)\iff v_1-v_2\in\operatorname{Ker}\). לא תקף ללא־ליניאריות!`,ex:[{q:M`\(T(x,y)=(x+y,x-y)\) חח"ע?`,s:M`כן — גרעין 0.`},{q:M`הטלה \((x,0)\)?`,s:M`לא — ציר \(y\) בגרעין.`}]},
+{ty:'thm',t:'נוסחת המימד להעתקות',brief:M`גרעין + תמונה = תחום.`,math:M`\dim\operatorname{Ker}T+\dim\operatorname{Im}T=\dim V`,det:M`הוכחה: בסיס גרעין + השלמה; תמונות המוסיפים = בסיס תמונה.`,ex:[{q:M`\(T:\mathbb{R}^5\to\mathbb{R}^3\), Ker 3: Im? על?`,s:M`2; לא על.`},{q:M`\(D:P_3\): בדוק.`,s:M`\(1+3=4\) ✓.`}]},
+{ty:'def',t:'איזומורפיזם',brief:M`ליניארית חח"ע ועל; מימדים שווים אם ורק אם איזו.`,math:M`V\cong W\iff\dim V=\dim W`,det:M`כל מ"ו ממימד \(n\) ≅ \(F^n\) דרך קואורדינטות. קריטריון: מעביר בסיס לבסיס. חסמים: על⇒\(\dim V\ge\dim W\); חח"ע⇒\(\le\).`,ex:[{q:M`\(P_3\cong M_{2\times2}\)?`,s:M`כן — מימד 4.`},{q:M`\(T(x,y)=(x+y,2x+2y)\) איזו?`,s:M`לא — \(\det=0\).`}]},
+{ty:'thm',t:'הפיכה ו"שלישי חינם"',brief:M`הפיכה אם ורק אם איזו; \(T^{-1}\) ליניארית. במימדים שווים: שניים ⇒ השלישי.`,math:M`(T_A)^{-1}=T_{A^{-1}},\qquad [T^{-1}]=[T]^{-1}`,det:M`מתחבר לרשימת השקולים של הפיכות מטריצות.`,ex:[{q:M`\(T(x,y)=(3x+2y,x+y)\): \(T^{-1}\).`,s:M`\((x-2y,-x+3y)\).`},{q:M`\(T:\mathbb{R}^n\to\mathbb{R}^n\) על ⇒ חח"ע?`,s:M`כן — שלישי חינם.`}]}],
+qs:[
+{lvl:1,mc:1,q:M`הגרעין תת־מרחב של:`,opts:[M`הטווח`,M`התחום`,M`שניהם`,M`אף אחד`],ans:1,hint:M`קלטים.`,sol:M`התחום.`},
+{lvl:1,mc:1,q:M`תמונת העתקת האפס:`,opts:[M`\(V\)`,M`\(W\)`,M`\(\{0_W\}\)`,M`\(\{0_V\}\)`],ans:2,hint:M`הפלט היחיד.`,sol:M`\(\{0_W\}\).`},
+{lvl:2,q:M`\(T(x,y,z)=(x+y,y+z)\): בסיסים + בדיקת נוסחה.`,hint:M`הומוגנית; תמונות \(e_i\).`,sol:M`Ker \(\{(-1,1,-1)\}\); Im \(\mathbb{R}^2\); \(1+2=3\) ✓.`},
+{lvl:2,mc:1,q:M`\(T:\mathbb{R}^4\to\mathbb{R}^4\), Ker 1:`,opts:[M`חח"ע ועל`,M`לא חח"ע ולא על`,M`חח"ע לא על`,M`על לא חח"ע`],ans:1,hint:M`נוסחה.`,sol:M`Im 3<4.`},
+{lvl:3,mc:1,q:M`על \(\mathbb{R}^3\to\mathbb{R}^4\)?`,opts:[M`כן שיכון`,M`כן גרעין 0`,M`לא — חסם`,M`רק הפיכה`],ans:2,hint:M`\(\dim\operatorname{Im}\le3\).`,sol:M`לא אפשרי.`},
+{lvl:3,q:M`\(T(A)=\operatorname{tr}A\) על \(M_2\): מימדים.`,hint:M`על?`,sol:M`Im 1, Ker 3 (\(3+1=4\)).`},
+{lvl:3,q:M`\(T(x,y)=(x+2y,2x+4y)\) איזו?`,hint:M`det.`,sol:M`לא; Ker ו־Im ישרים, \(1+1=2\).`},
+{lvl:4,q:M`\(T(x,y)=(x+y,y)\): \(T^{-1}\) + ליניאריות ישירה.`,hint:M`פתור ל-\((a,b)\).`,sol:M`\((x-y,y)\); שומר פעולות רכיב־רכיב. ∎`},
+{lvl:4,mc:1,q:M`מימדים 5, חח"ע ⇒`,opts:[M`אולי לא על`,M`על ואיזו`,M`Ker 1`,M`לא ניתן`],ans:1,hint:M`שלישי חינם.`,sol:M`איזו.`},
+{lvl:5,q:M`\(T(A)=A-A^t\) על \(M_2\): בסיסים, איזו?`,hint:M`סימטריות/אנטי.`,sol:M`Ker סימטריות (3), Im אנטי (1), בסיס \(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\); לא איזו.`}]},
+{id:'t10',week:10,acc:'#22d3ee',title:'מטריצות מייצגות',full:'מטריצות מייצגות של העתקות ליניאריות',intro:'כל ליניארית הופכת למטריצה אחרי בחירת בסיסים: עמודות = תמונות בקואורדינטות, מעברים ודמיון.',lab:{kind:'mat',preset:'rotate',focus:'transform'},
+videos:[V3('kYB8IZa5AuE','הרשת המעוותת'),V3('P2LTAUO1TdA','החלפת בסיס'),CAMPUS,HV('מטריצה מייצגת החלפת בסיס')],
+cards:[
+{ty:'def',t:'המטריצה המייצגת \([T]_B^C\)',brief:M`עמודה \(j\) = \([T(b_j)]_C\).`,math:M`[T]_B^C=\big[\,[T(b_1)]_C\ \cdots\ [T(b_n)]_C\,\big]`,det:M`בסטנדרטיים = \(A\). אחרת: מערכת קואורדינטות לכל עמודה. עמודות = מימד תחום, שורות = טווח.`,ex:[{q:M`\(T(x,y)=(x+2y,2x+y)\), \(B=((1,1),(1,-1))\).`,s:M`\(\left(\begin{smallmatrix}3&0\\0&-1\end{smallmatrix}\right)\) — אלכסונית (בסיס עצמי).`},{q:M`\(D:P_2\), \(B=(1,x,x^2)\).`,s:M`\(\left(\begin{smallmatrix}0&1&0\\0&0&2\\0&0&0\end{smallmatrix}\right)\).`}]},
+{ty:'thm',t:'המטריצה מבצעת את ההעתקה',brief:M`כפל בקואורדינטות.`,math:M`[T(v)]_C=[T]_B^C[v]_B`,det:M`גרעין/תמונה מהמטריצה: \(v\in\operatorname{Ker}\iff[v]_B\in N([T])\).`,ex:[{q:M`\(D(3+2x+x^2)\) דרך \([D]\).`,s:M`\((2,2,0)\Rightarrow2+2x\) ✓.`},{q:M`חח"ע מהייצוג?`,s:M`\(N([T])=\{0\}\).`}]},
+{ty:'thm',t:'הרכבה = כפל ייצוגים',brief:M`הבסיס האמצעי מצטמצם.`,math:M`[S\circ T]_B^D=[S]_C^D[T]_B^C`,det:M`הימנית פועלת ראשונה. \([T^{-1}]=[T]^{-1}\).`,ex:[{q:M`\(\left(\begin{smallmatrix}2&0\\1&1\end{smallmatrix}\right)\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\)?`,s:M`\(\left(\begin{smallmatrix}2&4\\1&3\end{smallmatrix}\right)\).`},{q:M`\([T^{-1}]\) מ-\([T]=A\)?`,s:M`\(A^{-1}\).`}]},
+{ty:'def',t:'מטריצת מעבר',brief:M`ייצוג הזהות; עמודות = איברי \(B\) ב-\(C\); הפיכה.`,math:M`\big([I]_B^C\big)^{-1}=[I]_C^B,\qquad [v]_C=[I]_B^C[v]_B`,det:M`מבסיס לסטנדרטי: פשוט העמודות; הפוך דורש היפוך.`,ex:[{q:M`\(B=((1,1),(1,-1))\): מעברים.`,s:M`\(\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\) והופכית \(\tfrac12\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\).`},{q:M`\([(3,1)]_B\) דרך מעבר.`,s:M`\((2,1)\) ✓.`}]},
+{ty:'thm',t:'החלפת בסיס ודמיון',brief:M`אותה העתקה בבסיסים שונים — דומות.`,math:M`[T]_{B_2}=P[T]_{B_1}P^{-1},\qquad P=[I]_{B_1}^{B_2}`,det:M`דומות חולקות det, דרגה, עקבה, פולינום אופייני. המטרה: בסיס אלכסוני = לכסון.`,ex:[{q:M`\(A=\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)\), \(B=((1,1),(1,-1))\).`,s:M`\([T]_B=\left(\begin{smallmatrix}3&0\\0&-1\end{smallmatrix}\right)\).`},{q:M`למה det לא תלוי בסיס?`,s:M`\(\det(PAP^{-1})=\det A\).`}]},
+{ty:'alg',t:'שחזור נוסחה מהייצוג',brief:M`דרך הסטנדרטיים: שלוש מטריצות.`,math:M`A_{\mathrm{std}}=[I]_C^E\,[T]_B^C\,\big([I]_B^E\big)^{-1}`,det:M`בונים מעברים (קלים מהבסיס לסטנדרטי), הופכים אחד, כופלים. גרעין: פותרים ומרכיבים חזרה.`,ex:[{q:M`\([T]_B=\left(\begin{smallmatrix}3&0\\0&-1\end{smallmatrix}\right)\), \(B\) כנ"ל: שחזר.`,s:M`\(A=\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)\).`},{q:M`בסיס \(\operatorname{Ker}D\) מ-\([D]\).`,s:M`\((1,0,0)\Rightarrow\) הפולינום 1.`}]}],
+qs:[
+{lvl:1,mc:1,q:M`עמודה 2 של \([T]_B^C\):`,opts:[M`\([T(b_2)]_C\)`,M`\([T(c_2)]_B\)`,M`\(T(b_2)\)`,M`\([b_2]_C\)`],ans:0,hint:M`תמונה בקואורדינטות.`,sol:M`הראשונה.`},
+{lvl:1,mc:1,q:M`\(T:\mathbb{R}^3\to\mathbb{R}^2\): גודל ייצוג?`,opts:[M`\(3\times2\)`,M`\(2\times3\)`,M`\(3\times3\)`,M`תלוי בסיס`],ans:1,hint:M`שורות=טווח.`,sol:M`\(2\times3\).`},
+{lvl:2,q:M`\(T(x,y)=(2x-y,x+3y)\), \(B=((1,0),(1,1))\): \([T]_B^E\).`,hint:M`תמונות.`,sol:M`\(\left(\begin{smallmatrix}2&1\\1&4\end{smallmatrix}\right)\).`},
+{lvl:2,mc:1,q:M`\([S\circ T]\) =`,opts:[M`\([T][S]\)`,M`\([S][T]\)`,M`\([S]+[T]\)`,M`\(([S][T])^{-1}\)`],ans:1,hint:M`ימנית ראשונה.`,sol:M`\([S][T]\).`},
+{lvl:2,q:M`מעבר מ-\(B=((1,2),(0,1))\) לסטנדרטי + הופכית.`,hint:M`עמודות.`,sol:M`\(\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)\), \(\left(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\right)\).`},
+{lvl:3,q:M`\([D]_B\), \(B=(1,1+x,x^2)\).`,hint:M`\(x=(1+x)-1\).`,sol:M`\(\left(\begin{smallmatrix}0&1&-2\\0&0&2\\0&0&0\end{smallmatrix}\right)\).`},
+{lvl:3,mc:1,q:M`דומות חולקות:`,opts:[M`כל האיברים`,M`det ודרגה`,M`אותם ע"ו`,M`אותו בסיס`],ans:1,hint:M`כפליות.`,sol:M`det, דרגה, עקבה, פולינום; ע"ו מתורגמים.`},
+{lvl:3,q:M`\([T]_B=\left(\begin{smallmatrix}2&1\\0&2\end{smallmatrix}\right)\), \(B=((1,1),(0,1))\): שחזר \(A\).`,hint:M`\(P[T]P^{-1}\).`,sol:M`\(A=\left(\begin{smallmatrix}1&1\\-1&3\end{smallmatrix}\right)\); בדיקות ✓.`},
+{lvl:4,q:M`\([T]_B^C=\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\), \(B=((1,1),(1,-1))\), \(C=((1,2),(1,3))\): נוסחה.`,hint:M`שלוש מטריצות.`,sol:M`\(A=\tfrac12\left(\begin{smallmatrix}4&-2\\9&-5\end{smallmatrix}\right)\); \(T(1,1)=(1,2)=c_1\) ✓.`},
+{lvl:5,q:M`הוכח: דומות ⇒ אותה דרגה ו־det; למה אלו תכונות של \(T\)?`,hint:M`הרכבה עם איזו.`,sol:M`כפל בהפיכה שומר דרגה (שני כיוונים); det כפלי. ייצוגים של אותה \(T\) דומים ⇒ מוגדר היטב. ∎`}]},
+{id:'t11',week:11,acc:'#f87171',title:'ערכים עצמיים ולכסון',full:'ערכים עצמיים, וקטורים עצמיים ולכסון מטריצות',intro:'הכיוונים שהמטריצה רק מותחת. פולינום אופייני, מרחבים עצמיים, משפט הלכסון — וחזקות הופכות למספרים.',lab:{kind:'mat',preset:'sym',focus:'eigen'},
+videos:[V3('PFDu9oVAE-g','ערכים ווקטורים עצמיים'),V3('P2LTAUO1TdA','לכסון כהחלפת בסיס'),CAMPUS,HV('לכסון מטריצות ערכים עצמיים')],
+cards:[
+{ty:'def',t:'ערך עצמי, וקטור עצמי, מרחב עצמי',brief:M`\(Av=\lambda v\), \(v\neq0\); \(V_\lambda=\operatorname{Ker}(\lambda I-A)\) כולל 0.`,math:M`Av=\lambda v\ (v\neq0),\qquad V_\lambda=\operatorname{Ker}(\lambda I-A)`,det:M`0 יכול להיות ע"ע (אם ורק אם לא הפיכה); האפס אף פעם לא ע"ו. חישוב \(V_\lambda\): דירוג ההומוגנית.`,ex:[{q:M`\((1,1)\) ע"ו של \(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\)?`,s:M`כן, \(\lambda=3\).`},{q:M`ע"ע של \(\operatorname{diag}(2,5)\)?`,s:M`2,5 עם \(e_1,e_2\).`}]},
+{ty:'form',t:'הפולינום האופייני',brief:M`שורשי \(\det(xI-A)\) = הע"ע; ל-2×2: עקבה ודטרמיננטה.`,math:M`p_A(x)=\det(xI-A);\qquad n=2:\ x^2-\operatorname{tr}(A)x+\det A`,det:M`מעל \(\mathbb{C}\) תמיד שורשים; מעל \(\mathbb{R}\) לא בהכרח (סיבוב).`,ex:[{q:M`\(p_A\) של \(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).`,s:M`\((x-1)(x-3)\).`},{q:M`סיבוב: ע"ע ממשיים?`,s:M`\(x^2+1\) — אין; מעל \(\mathbb{C}\): \(\pm i\).`}]},
+{ty:'def',t:'מטריצות דומות',brief:M`\(A=PBP^{-1}\); שומר פולינום, det, עקבה, דרגה.`,math:M`p_A=p_B,\quad \det A=\det B,\quad \operatorname{tr}A=\operatorname{tr}B`,det:M`יחס שקילות. ע"ע נשמרים; ע"ו מתורגמים: \(Bv=\lambda v\Rightarrow A(Pv)=\lambda Pv\).`,ex:[{q:M`\(\operatorname{diag}(3,1)\) דומה ל-\(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\)?`,s:M`כן — שתיהן דומות לאותו אלכסון.`},{q:M`\(I\) דומה ל-\(2I\)?`,s:M`לא.`}]},
+{ty:'thm',t:'משפט הלכסון',brief:M`לכסינה אם ורק אם יש בסיס ע"ו; \(P\) ע"ו, \(D\) ע"ע באותו סדר.`,math:M`AP=PD,\qquad A=PDP^{-1}`,det:M`\(AP=PD\) = בדיקה נוחה עמודה־עמודה. כל סדר עקבי לגיטימי.`,ex:[{q:M`לכסן \(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).`,s:M`\(P=\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)\), \(D=\operatorname{diag}(1,3)\); \(AP=PD\) ✓.`},{q:M`לכסינה ב-\(\mathbb{R}\) עם ע"ע מרוכבים?`,s:M`אף פעם.`}]},
+{ty:'def',t:'ריבוי אלגברי וגיאומטרי',brief:M`\(a_\lambda\) חזקה בפולינום; \(g_\lambda=\dim V_\lambda\); \(1\le g\le a\).`,math:M`1\le g_\lambda\le a_\lambda`,det:M`הפער מונע לכסון. ע"ע פשוט ⇒ \(g=1\).`,ex:[{q:M`\(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\): ריבויי 1.`,s:M`\(a=2,g=1\) — לא לכסינה.`},{q:M`מטריצת האחדות \(3\times3\).`,s:M`\(a_0=g_0=2\), \(a_3=g_3=1\) — לכסינה.`}]},
+{ty:'thm',t:'קריטריון הלכסון',brief:M`מתפצל ליניארית מעל \(F\) + \(g=a\) לכל ע"ע. \(n\) ע"ע שונים מספיקים.`,math:M`\mathrm{diagonalizable}\iff p_A=\textstyle\prod(x-\lambda_i)^{a_i}\ \wedge\ g_i=a_i`,det:M`ע"ו לע"ע שונים בת"ל; איחוד בסיסי מרחבים עצמיים בת"ל.`,ex:[{q:M`סיבוב לכסין ב-\(\mathbb{R}\)? ב-\(\mathbb{C}\)?`,s:M`לא; כן (\(\pm i\) שונים).`},{q:M`ע"ע 1,2,5 ב-\(M_3\)?`,s:M`לכסינה.`}]},
+{ty:'form',t:'חזקות ופולינומים',brief:M`חזקות של אלכסון = חזקות של מספרים.`,math:M`A^k=PD^kP^{-1},\qquad p(A)=P\,p(D)\,P^{-1}`,det:M`צמצום טלסקופי. שימוש: \(A^{100}\), נסיגות, שורשי מטריצה.`,ex:[{q:M`\(A^k\) ל-\(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).`,s:M`\(\tfrac12\left(\begin{smallmatrix}3^k+1&3^k-1\\3^k-1&3^k+1\end{smallmatrix}\right)\).`},{q:M`ע"ע 2,3: \(A^2-5A+6I\)?`,s:M`0 (קיילי־המילטון).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`ע"ע של \(\operatorname{diag}(4,-2)\):`,opts:[M`\(4,-2\)`,M`\(0,0\)`,M`\(2,-4\)`,M`8`],ans:0,hint:M`אלכסון.`,sol:M`4,\(-2\).`},
+{lvl:1,mc:1,q:M`ע"ו חייב להיות:`,opts:[M`כל וקטור`,M`≠0`,M`יחידה`,M`מאונך לאחרים`],ans:1,hint:M`הגדרה.`,sol:M`≠0.`},
+{lvl:2,q:M`פולינום וע"ע של \(\left(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\right)\).`,hint:M`עקבה 7, det 6.`,sol:M`\((x-1)(x-6)\); 1,6.`},
+{lvl:2,mc:1,q:M`0 ע"ע אם ורק אם:`,opts:[M`\(A=0\)`,M`לא הפיכה`,M`סימטרית`,M`לכסינה`],ans:1,hint:M`גרעין.`,sol:M`סינגולרית.`},
+{lvl:2,q:M`בסיס \(V_1\) של \(\left(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\right)\).`,hint:M`דרג \(I-A\).`,sol:M`\(\{(1,-2)\}\); בדיקה ✓.`},
+{lvl:3,mc:1,q:M`\(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\):`,opts:[M`לכסינה`,M`לא: \(g_1=1<a_1=2\)`,M`אין ע"ע`,M`לכסינה משולשית`],ans:1,hint:M`\(\dim\operatorname{Ker}(I-A)\).`,sol:M`חסר ע"ו.`},
+{lvl:3,q:M`לכסן \(\left(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\right)\).`,hint:M`ע"ו ל-1,6.`,sol:M`\(P=\left(\begin{smallmatrix}1&2\\-2&1\end{smallmatrix}\right)\), \(D=\operatorname{diag}(1,6)\); \(AP=PD\) ✓.`},
+{lvl:3,mc:1,q:M`ע"ע \(2,2,5\), \(\dim V_2=1\):`,opts:[M`לכסינה`,M`לא לכסינה`,M`לא הפיכה`,M`אין מידע`],ans:1,hint:M`ריבויים.`,sol:M`\(g<a\).`},
+{lvl:4,q:M`נוסחת \(A^k\) ל-\(\left(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\right)\).`,hint:M`לכסון.`,sol:M`\(\tfrac15\left(\begin{smallmatrix}1+4\cdot6^k&-2+2\cdot6^k\\-2+2\cdot6^k&4+6^k\end{smallmatrix}\right)\); \(k=1,0\) ✓.`},
+{lvl:5,q:M`מטריצת האחדות \(J\in M_3\): לכסינה? \(J^{2026}\)?`,hint:M`\(J^2=3J\).`,sol:M`ע"ע 0(g2),3(g1) ⇒ לכסינה; \(J^k=3^{k-1}J\Rightarrow J^{2026}=3^{2025}J\).`},
+{lvl:5,q:M`לכסינה, כל ע"ע \(\lambda^2=1\) ⇒ \(A^2=I\); דוגמה ≠\(\pm I\).`,hint:M`\(D^2=I\).`,sol:M`\(A^2=PD^2P^{-1}=I\); \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\).`}]},
+{id:'t12',week:12,acc:'#c084fc',title:'מרחבי מכפלה פנימית',full:'מרחבי מכפלה פנימית',intro:'אורכים, זוויות, הטלות. גרם־שמידט בונה אונ"ב; קואורדינטות הופכות למכפלה אחת.',lab:{kind:'vec',focus:'proj'},
+videos:[V3('LyGKycYT2v0','מכפלה סקלרית — המשמעות'),V3('PFDu9oVAE-g','לקראת הספקטרלי'),CAMPUS,HV('גרם שמידט מכפלה פנימית')],
+cards:[
+{ty:'def',t:'מכפלה פנימית',brief:M`סימטרית, בי־ליניארית, חיובית לחלוטין.`,math:M`\langle v,w\rangle_{\mathrm{st}}=\textstyle\sum a_ib_i,\quad \langle v,w\rangle_d=\textstyle\sum d_ia_ib_i\ (d_i>0),\quad \langle f,g\rangle=\int_0^1fg`,det:M`משקולת שלילית שוברת חיוביות: \(\langle e_i,e_i\rangle=d_i\).`,ex:[{q:M`\(\langle(1,2,3),(1,-2,3)\rangle\)?`,s:M`6.`},{q:M`אינטגרל על \(P_2\) מכפלה פנימית?`,s:M`כן — \(\int f^2>0\) ל-\(f\neq0\).`}]},
+{ty:'form',t:'נורמה וקושי־שוורץ',brief:M`\(\|v\|=\sqrt{\langle v,v\rangle}\); חסם המכפלה; זווית.`,math:M`|\langle v,w\rangle|\le\|v\|\|w\|,\qquad \cos\theta=\frac{\langle v,w\rangle}{\|v\|\|w\|}`,det:M`שוויון אם ורק אם תלויים; נובע אי־שוויון המשולש. מרחק = \(\|v-w\|\).`,ex:[{q:M`\(\|(1,2,2)\|\)?`,s:M`3.`},{q:M`קושי־שוורץ \((1,0),(1,1)\).`,s:M`\(1\le\sqrt2\) ✓.`}]},
+{ty:'def',t:'אורתוגונליות ואונ"ב',brief:M`מאונכים אם ורק אם מכפלה 0; אורתוגונלית ⇒ בת"ל; אונ"ב = +נורמה 1.`,math:M`\langle v_i,v_j\rangle=0\ (i\neq j),\qquad \|v_i\|=1`,det:M`מכפלה עם \(v_j\) מבודדת מקדם. \(n\) אורתוגונליים ב-\(\mathbb{R}^n\) = בסיס.`,ex:[{q:M`\(\{(1,1),(1,-1)\}\) אורתוגונלית? אונ"ב.`,s:M`כן; נרמול ב-\(\sqrt2\).`},{q:M`למה אורתוגונלית בת"ל?`,s:M`\(\alpha_j\|v_j\|^2=0\Rightarrow\alpha_j=0\).`}]},
+{ty:'form',t:'פיתוח באונ"ב',brief:M`כל מקדם = מכפלה פנימית אחת; פרסבל.`,math:M`v=\textstyle\sum\langle v,u_i\rangle u_i,\qquad \|v\|^2=\textstyle\sum\langle v,u_i\rangle^2`,det:M`בלי לפתור מערכות! אורתוגונלי לא מנורמל: לחלק ב-\(\|w_i\|^2\).`,ex:[{q:M`\((3,1)\) באונ"ב \(\tfrac{(1,1)}{\sqrt2},\tfrac{(1,-1)}{\sqrt2}\).`,s:M`\(2\sqrt2\,u_1+\sqrt2\,u_2\).`},{q:M`פרסבל: \(8+2=10=\|v\|^2\) ✓.`,s:M`מתקיים.`}]},
+{ty:'alg',t:'גרם־שמידט',brief:M`כל וקטור חדש = מקורי פחות הטלות על קודמיו; נרמול בסוף.`,math:M`w_k=v_k-\sum_{i<k}\frac{\langle v_k,w_i\rangle}{\langle w_i,w_i\rangle}w_i`,det:M`הפרישה המצטברת נשמרת בכל שלב; \(w_k\neq0\) מובטח.`,ex:[{q:M`GS על \(((1,1,0),(1,0,1))\).`,s:M`\(w_2=(\tfrac12,-\tfrac12,1)\); מאונך ✓.`},{q:M`נרמול.`,s:M`\(\tfrac{(1,1,0)}{\sqrt2},\tfrac{(1,-1,2)}{\sqrt6}\).`}]},
+{ty:'def',t:'מטריצה אורתוגונלית',brief:M`\(P^tP=I\) ⇔ עמודות/שורות אונ"ב; שומרת מכפלות ואורכים.`,math:M`P^{-1}=P^t,\qquad \|Pv\|=\|v\|,\qquad \det P=\pm1`,det:M`היפוך בחינם. סיבובים \(+1\), שיקופים \(-1\).`,ex:[{q:M`סיבוב \(\theta\) אורתוגונלית?`,s:M`\(P^tP=I\) ✓.`},{q:M`det?`,s:M`\((\det P)^2=1\).`}]},
+{ty:'form',t:'הטלה, מרחק וריבועים פחותים',brief:M`הטלה = סכום הטלות על אונ"ב; הנקודה הקרובה ביותר; מערכת נורמלית.`,math:M`P_W(v)=\textstyle\sum\langle v,u_i\rangle u_i,\qquad A^tAx=A^tb`,det:M`השארית מאונכת ל-\(W\); פיתגורס ⇒ מינימליות. ריבועים פחותים: מטילים את \(b\) על \(\operatorname{Col}A\); יחיד כשעמודות בת"ל.`,ex:[{q:M`הטל \((2,0)\) על \(\operatorname{Span}((1,1))\).`,s:M`\((1,1)\); מרחק \(\sqrt2\).`},{q:M`ישר ל-\((0,0),(1,1),(2,1)\).`,s:M`\(A^tA=\left(\begin{smallmatrix}3&3\\3&5\end{smallmatrix}\right)\), \(A^tb=(2,3)\) ⇒ \(y=\tfrac16+\tfrac x2\); שגיאה \(\tfrac16\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`\(\langle(1,2),(3,4)\rangle\) =`,opts:[M`10`,M`11`,M`\((3,8)\)`,M`7`],ans:1,hint:M`סקלר.`,sol:M`11.`},
+{lvl:1,mc:1,q:M`איזו מכפלה פנימית?`,opts:[M`\(v_1w_1-v_2w_2\)`,M`\(v_1w_1+2v_2w_2\)`,M`\(v_1w_2\)`,M`\((v_1w_1)^2\)`],ans:1,hint:M`חיוביות.`,sol:M`משקולות חיוביות; האחרות נכשלות.`},
+{lvl:2,q:M`נרמל \((2,-1,2)\); מאונך במישור \(xy\).`,hint:M`נורמה 3.`,sol:M`\(\tfrac13(2,-1,2)\); \(\tfrac{(1,2,0)}{\sqrt5}\).`},
+{lvl:2,mc:1,q:M`קואורדינטה 2 באונ"ב:`,opts:[M`\(\langle v,u_2\rangle\)`,M`\(\|v\|/3\)`,M`מערכת`,M`\(\langle u_1,u_2\rangle\)`],ans:0,hint:M`היתרון.`,sol:M`מכפלה אחת.`},
+{lvl:2,q:M`הטל \((3,1)\) על \(\operatorname{Span}((1,2))\) + מרחק.`,hint:M`נוסחת הטלה.`,sol:M`\((1,2)\); שארית \((2,-1)\), מרחק \(\sqrt5\).`},
+{lvl:3,q:M`GS על \(((1,1,1),(1,1,0))\) + נרמול.`,hint:M`\(\langle v_2,w_1\rangle=2\).`,sol:M`\(w_2=(\tfrac13,\tfrac13,-\tfrac23)\); אונ"ב \(\tfrac{(1,1,1)}{\sqrt3},\tfrac{(1,1,-2)}{\sqrt6}\).`},
+{lvl:3,mc:1,q:M`אורתוגונלית \(P\):`,opts:[M`det 1 תמיד`,M`\(P^{-1}=P^t\)`,M`\(P^2=I\)`,M`סימטרית`],ans:1,hint:M`הגדרה.`,sol:M`השנייה; סיבוב 45° מפריך האחרות.`},
+{lvl:3,q:M`\(\|(1,2,3)\|\) דרך אונ"ב \(\tfrac{(1,1,0)}{\sqrt2},\tfrac{(1,-1,0)}{\sqrt2},(0,0,1)\).`,hint:M`פרסבל.`,sol:M`\(\tfrac92+\tfrac12+9=14\Rightarrow\sqrt{14}\) ✓.`},
+{lvl:4,q:M`הוכח: אורתוגונלית שומרת נורמה; ע"ע ממשי = \(\pm1\).`,hint:M`\(v^tP^tPv\).`,sol:M`\(\|Pv\|=\|v\|\); \(|\lambda|=1\). ∎`},
+{lvl:5,q:M`ריבועים פחותים: ישר ל-\((0,0),(1,1),(2,1)\) + שגיאה.`,hint:M`מערכת נורמלית.`,sol:M`\(y=\tfrac16+\tfrac x2\); שאריות \((-\tfrac16,\tfrac13,-\tfrac16)\), שגיאה \(\tfrac16\).`}]},
+{id:'t13',week:13,acc:'#f59e0b',title:'המשפט הספקטרלי',full:'המשפט הספקטרלי למטריצות ממשיות סימטריות',intro:'השיא: סימטרית ממשית ⇔ לכסינה אורתוגונלית — ע"ע ממשיים, ע"ו מאונכים, היפוך בחינם.',lab:{kind:'mat',preset:'sym',focus:'eigen'},
+videos:[V3('PFDu9oVAE-g','ערכים עצמיים — תזכורת'),V3('LyGKycYT2v0','זוויות ומכפלות'),CAMPUS,HV('המשפט הספקטרלי מטריצות סימטריות')],
+cards:[
+{ty:'def',t:'סימטריות והזהות המרכזית',brief:M`\(A^t=A\) ⇔ אפשר להעביר את \(A\) צד במכפלה.`,math:M`\langle Av,w\rangle=\langle v,Aw\rangle`,det:M`\((Av)^tw=v^tA^tw=v^tAw\). אופרטור צמוד־לעצמו; בבסיס אונ"ב = סימטריות.`,ex:[{q:M`בדוק זהות ל-\(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\), \(e_1,e_2\).`,s:M`שני הצדדים 1 ✓.`},{q:M`\(\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)\) סימטרית?`,s:M`לא.`}]},
+{ty:'thm',t:'ע"ע ממשיים',brief:M`לסימטרית ממשית כל הע"ע ממשיים.`,math:M`Av=\lambda v\Rightarrow\lambda=\bar\lambda\in\mathbb{R}`,det:M`\(\lambda\|v\|^2=\langle Av,v\rangle=\langle v,Av\rangle=\bar\lambda\|v\|^2\). מבדיל מסיבוב (\(\pm i\)).`,ex:[{q:M`לסיבוב \(\pm i\) — סתירה?`,s:M`לא — לא סימטרית.`},{q:M`\(\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)\)?`,s:M`ע"ע \(3,-1\) ממשיים ✓.`}]},
+{ty:'thm',t:'ע"ו לע"ע שונים מאונכים',brief:M`אוטומטית בסימטרית.`,math:M`\lambda_1\neq\lambda_2\Rightarrow\langle v_1,v_2\rangle=0`,det:M`\((\lambda_1-\lambda_2)\langle v_1,v_2\rangle=0\). בתוך אותו \(V_\lambda\) — GS.`,ex:[{q:M`\((1,1),(1,-1)\) ל-\(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).`,s:M`מכפלה 0 ✓.`},{q:M`למה GS רק בתוך מרחב עצמי?`,s:M`בין מרחבים — אוטומטי.`}]},
+{ty:'thm',t:'המשפט הספקטרלי',brief:M`ממשית לכסינה אורתוגונלית אם ורק אם סימטרית.`,math:M`A=PDP^t,\qquad P^tP=I,\quad D\ \mathrm{real\ diagonal}`,det:M`⇐: \((PDP^t)^t=PDP^t\). ⇒: ע"ע ממשיים + מאונכות + אינדוקציה על המשלים.`,ex:[{q:M`לכסן אורתוגונלית \(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).`,s:M`\(P=\tfrac1{\sqrt2}\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)\), \(D=\operatorname{diag}(1,3)\).`},{q:M`למה \(P^{-1}\) בחינם?`,s:M`\(P^{-1}=P^t\).`}]},
+{ty:'alg',t:'לכסון אורתוגונלי — תהליך',brief:M`ע"ע → בסיס לכל \(V_\lambda\) → GS בתוך מרחב (\(g>1\)) → נרמול → \(P,D\).`,math:M`AP=PD,\qquad P^tP=I`,det:M`בדיקות: \(P^tP=I\), \(AP=PD\), סימטריות.`,ex:[{q:M`\(J\) (אחדות \(3\times3\)).`,s:M`\(u_1=\tfrac{(-1,1,0)}{\sqrt2},u_2=\tfrac{(-1,-1,2)}{\sqrt6},u_3=\tfrac{(1,1,1)}{\sqrt3}\); \(D=\operatorname{diag}(0,0,3)\).`},{q:M`\(u_1\perp u_3\)?`,s:M`\(-1+1+0=0\) ✓.`}]},
+{ty:'form',t:'פירוק ספקטרלי',brief:M`סכום הטלות ממושקלות; חזקות מיידיות; דרגה = #ע"ע≠0.`,math:M`A=\textstyle\sum\lambda_iu_iu_i^t,\qquad A^k=\textstyle\sum\lambda_i^ku_iu_i^t`,det:M`\(u_iu_i^t\) = הטלה דרגה 1. "סכום מתיחות בכיוונים מאונכים".`,ex:[{q:M`פירוק \(\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).`,s:M`\(3\cdot\tfrac12\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)+1\cdot\tfrac12\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)\) ✓.`},{q:M`\(J^{2026}\) דרך פירוק.`,s:M`\(3^{2025}J\).`}]}],
+qs:[
+{lvl:1,mc:1,q:M`איזו סימטרית?`,opts:[M`\(\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\)`,M`\(\left(\begin{smallmatrix}0&3\\3&5\end{smallmatrix}\right)\)`,M`\(\left(\begin{smallmatrix}0&3\\-3&0\end{smallmatrix}\right)\)`,M`\(\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)\)`],ans:1,hint:M`שיקוף.`,sol:M`השנייה.`},
+{lvl:1,mc:1,q:M`סימטרית ממשית:`,opts:[M`אולי לא לכסינה`,M`לכסינה אורתוגונלית, ע"ע ממשיים`,M`רק מעל \(\mathbb{C}\)`,M`תמיד הפיכה`],ans:1,hint:M`המשפט.`,sol:M`השנייה.`},
+{lvl:2,q:M`ע"ע של \(\left(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\right)\).`,hint:M`\(x^2-6x+8\).`,sol:M`2,4 — ממשיים ✓.`},
+{lvl:2,mc:1,q:M`ע"ו ל-2 ו-5 בסימטרית:`,opts:[M`מקבילים`,M`מאונכים`,M`כל זווית`,M`שווים`],ans:1,hint:M`המשפט.`,sol:M`מאונכים.`},
+{lvl:2,q:M`לכסון אורתוגונלי \(\left(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\right)\).`,hint:M`נרמול.`,sol:M`\(P=\tfrac1{\sqrt2}\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)\), \(D=\operatorname{diag}(2,4)\); \(AP=PD\) ✓.`},
+{lvl:3,mc:1,q:M`GS בלכסון אורתוגונלי נדרש:`,opts:[M`בין כל ע"ו`,M`רק בתוך \(V_\lambda\), \(g>1\)`,M`אף פעם`,M`רק לע"ע הגדול`],ans:1,hint:M`מאונכות אוטומטית בין מרחבים.`,sol:M`השנייה.`},
+{lvl:3,q:M`\(A^{100}\) ל-\(\left(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\right)\).`,hint:M`\(PD^kP^t\).`,sol:M`\(\tfrac12\left(\begin{smallmatrix}4^{100}+2^{100}&4^{100}-2^{100}\\4^{100}-2^{100}&4^{100}+2^{100}\end{smallmatrix}\right)\).`},
+{lvl:4,q:M`סימטרית עם ע"ע יחיד \(\lambda\) ⇒ \(A=\lambda I\).`,hint:M`\(D=\lambda I\).`,sol:M`\(A=P\lambda IP^t=\lambda I\). בלי סימטריות: \(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\) מפריכה. ∎`},
+{lvl:4,mc:1,q:M`סימטרית, ע"ע \(\{0,0,7\}\): דרגה?`,opts:[M`0`,M`1`,M`2`,M`3`],ans:1,hint:M`#ע"ע≠0.`,sol:M`1.`},
+{lvl:5,q:M`לכסון אורתוגונלי מלא + פירוק ספקטרלי ל-\(\left(\begin{smallmatrix}2&1&1\\1&2&1\\1&1&2\end{smallmatrix}\right)\).`,hint:M`\(A=I+J\).`,sol:M`ע"ע 1,1,4; \(u_1=\tfrac{(-1,1,0)}{\sqrt2},u_2=\tfrac{(-1,-1,2)}{\sqrt6},u_3=\tfrac{(1,1,1)}{\sqrt3}\); \(A=1\cdot(u_1u_1^t+u_2u_2^t)+4u_3u_3^t=I+J\) ✓.`}]}
+];
+const IC={
+chev:'<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>',
+bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg>',
+play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5 5 19"/></svg>',
+flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>',
+eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>',
+dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-6-6 6 6 6-6M4 21h16"/></svg>',
+print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>'};
+let progress=store.get('la1.progress',{}),notes=store.get('la1.notes',{});
+const siteName='אלגברה ליניארית א׳';
+let summaryMode=false,filter='all',curTopic=null,labDestroy=null,curView='home';
+let exportDoc=null;
+const PF={topic:'all',lvl:'all',type:'all',status:'all',sort:'topic',order:null};
+const SF={ty:'all',compact:false};
+const TOTALQ=TOPICS.reduce((s,t)=>s+t.qs.length,0);
+const TOTALC=TOPICS.reduce((s,t)=>s+t.cards.length,0);
+const solved=t=>t.qs.filter((q,i)=>progress[t.id+'-'+i]==='ok').length;
+function applyName(){$('#brandName').textContent=siteName;const page=curView==='topic'&&curTopic?curTopic.title:curView==='sheet'?'דף נוסחאות':curView==='practice'?'כל התרגילים':'';document.title=(page?page+' — ':'')+siteName;}
+function navigateTo(dest){
+ $('#side').classList.remove('open');$('#scrim').classList.remove('show');
+ if(dest==='__home'){try{history.replaceState(null,'','#')}catch(e){}renderHome();}
+ else if(dest==='__sheet'){try{history.replaceState(null,'','#/sheet')}catch(e){}renderSheet();}
+ else if(dest==='__practice'){try{history.replaceState(null,'','#/practice')}catch(e){}renderPractice();}
+ else{try{history.replaceState(null,'','#/t/'+dest)}catch(e){}renderTopic(dest);}
+}
+function buildNav(){
+ $('#nav').innerHTML=TOPICS.map(t=>{const d=solved(t);return `<button class="nav-it" data-nav="${t.id}" style="--tc:${t.acc}"><span class="nav-num">${t.week}</span><span class="nav-tx"><b>${t.title}</b><span class="nav-bar"><i style="width:${Math.round(d/t.qs.length*100)}%"></i></span></span><span class="nav-done">${d}/${t.qs.length}</span></button>`;}).join('');
+}
+function updateRing(){
+ const done=TOPICS.reduce((s,t)=>s+solved(t),0),pct=Math.round(done/TOTALQ*100);
+ const r=$('#ring');if(r)r.style.strokeDashoffset=94.2*(1-done/TOTALQ);
+ const rp=$('#ringpct');if(rp)rp.textContent=pct+'%';
+ document.querySelectorAll('#nav .nav-it').forEach((el,i)=>{const t=TOPICS[i];if(!t)return;const d=solved(t);el.querySelector('i').style.width=Math.round(d/t.qs.length*100)+'%';el.querySelector('.nav-done').textContent=d+'/'+t.qs.length;el.classList.toggle('on',curView==='topic'&&curTopic&&curTopic.id===t.id);});
+ document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('on',el.dataset.tab===curView));
+ const pc=$('#pcount');if(pc){const n=document.querySelectorAll('#plist .q').length;pc.innerHTML=`מוצגות <b>${n}</b> שאלות`;}
+}
+function rowsHTML(rows){return rows.map(r=>`<div class="iffrow"><span class="iffhe">${r[0]}</span><span class="iffsym">⇔</span><span>${texSpan(r[1],false)}</span></div>`).join('');}
+function cardHTML(t,c,i){
+ const ty=TY[c.ty];
+ return `<article class="card" id="c-${t.id}-${i}" data-ty="${c.ty}" style="--acc:${t.acc}">
+ <div class="card-top"><span class="badge ${ty[1]}">${ty[0]}</span><h3>${rich(c.t)}</h3></div>
+ <p class="brief">${rich(c.brief)}</p>
+ ${c.math?'<div class="mathblock">'+texSpan(c.math,true)+'</div>':''}
+ ${c.rows?'<div class="mathblock">'+rowsHTML(c.rows)+'</div>':''}
+ <details><summary><span class="sum-ico si-det">${IC.book}</span>הסבר מפורט ודגשים ${IC.chev}</summary><div class="det-body">${rich(c.det)}</div></details>
+ <details class="ex-wrap"><summary><span class="sum-ico si-ex">${IC.bulb}</span>דוגמאות פתורות (${c.ex.length}) ${IC.chev}</summary><div class="det-body">${c.ex.map((e,j)=>`<div class="ex"><div class="exq"><b>דוגמה ${j+1}</b>${rich(e.q)}</div><details><summary>${IC.chev} הצג פתרון</summary><div class="det-body">${rich(e.s)}</div></details></div>`).join('')}</div></details>
+ </article>`;
+}
+function qHTML(t,q,i,showTopic){
+ const qid=t.id+'-'+i,st=progress[qid],note=notes[qid]||'';
+ const stHTML=st==='ok'?`<span class="q-status ok">${IC.check} הושלם</span>`:st==='rev'?`<span class="q-status rev">${IC.eye} נצפה פתרון</span>`:'';
+ const L=['א','ב','ג','ד'];
+ return `<article class="q ${st==='ok'?'solved':''}" id="q-${qid}" style="--acc:${t.acc};--tc:${t.acc}">
+ <div class="q-top"><span class="q-num">שאלה ${i+1}</span><span class="lvl lvl${q.lvl}">${LV[q.lvl]}</span><span class="q-type">${q.mc?'אמריקאית':'פתוחה'}</span>${showTopic?`<a class="q-topic" href="#/t/${t.id}" data-nav="${t.id}">שבוע ${t.week} · ${t.title}</a>`:''}<span data-status="${qid}">${stHTML}</span></div>
+ <div class="q-body">${rich(q.q)}</div>
+ ${q.mc?`<div class="opts" data-q="${qid}">${q.opts.map((o,j)=>`<button class="opt" data-opt="${j}"><span class="ol">${L[j]}</span><span>${rich(o)}</span></button>`).join('')}</div><div class="q-fb" data-fb="${qid}"></div>`:`<textarea data-note="${qid}" placeholder="כתבו כאן טיוטה לפתרון (נשמר אוטומטית בדפדפן)…">${esc(note)}</textarea>`}
+ <div class="q-actions">
+  ${q.mc?`<button class="qbtn check" data-act="check" data-q="${qid}">${IC.check} בדוק תשובה</button>`:''}
+  <button class="qbtn hintb" data-act="hint" data-q="${qid}">${IC.bulb} רמז</button>
+  <button class="qbtn solb" data-act="sol" data-q="${qid}">${IC.eye} פתרון מלא</button>
+ </div>
+ <div class="qbox hint" data-hint="${qid}"><b>${IC.bulb} רמז</b>${rich(q.hint)}</div>
+ <div class="qbox sol" data-sol="${qid}"><b>${IC.check} פתרון מלא</b>${rich(q.sol)}
+  ${!q.mc?`<div class="graderow"><span>איך הלך?</span><button class="qbtn gr-ok" data-act="grade-ok" data-q="${qid}">${IC.check} הצלחתי</button><button class="qbtn gr-no" data-act="grade-no" data-q="${qid}">${IC.x} לחזור בהמשך</button></div>`:''}
+ </div></article>`;
+}
+function renderHome(){
+ curView='home';curTopic=null;if(labDestroy){labDestroy();labDestroy=null}applyName();
+ $('#view').innerHTML=`
+ <section class="hero reveal"><span class="kick">${IC.star} סמסטר א׳ · אלגברה ליניארית להנדסה · 13 שבועות</span>
+ <h1>כל הקורס. דף סיכום אחד.<br>אינטראקטיבי, מדורג ומלווה בפתרונות.</h1>
+ <p>כל ההגדרות, המשפטים והנוסחאות מהסילבוס — לפי שבועות, עם הסברים קצרים שנפתחים למלאים, דוגמאות פתורות, סרטונים ומעבדות ויזואליות. לכל נושא 10 תרגילים מדורגים מרמת "תרגיל ראשון" ועד מבחן — עם רמז ופתרון מלא.</p>
+ <div class="hero-stats"><span class="hstat"><b>13</b> נושאים</span><span class="hstat"><b>${TOTALC}</b> כרטיסי סיכום</span><span class="hstat"><b>${TOTALQ}</b> תרגילים</span><span class="hstat"><b>${TOPICS.reduce((s,t)=>s+t.cards.reduce((a,c)=>a+c.ex.length,0),0)}</b> דוגמאות</span><span class="hstat"><b>6</b> מעבדות</span></div>
+ <div class="cta-row"><button class="btn-main" data-nav="t1">${IC.play} התחל מהשבוע הראשון</button><button class="btn-sec" data-act="random">${IC.dice} תרגול אקראי</button></div></section>
+ <div class="feat2">
+  <a class="feat sheet reveal" href="#/sheet" data-nav="__sheet"><h3>${IC.book} דף נוסחאות — Cheat Sheet</h3><p>כל ${TOTALC} ההגדרות, המשפטים, הנוסחאות, האלגוריתמים והתכונות מכל 13 השבועות בעמוד אחד צפוף — עם סינון לפי סוג וייצוא להדפסה.</p><span class="go">לדף הנוסחאות ←</span></a>
+  <a class="feat prac reveal" href="#/practice" data-nav="__practice"><h3>${IC.flask} כל התרגילים — ${TOTALQ} שאלות</h3><p>כל התרגילים מכל הנושאים במקום אחד: סינון לפי נושא, רמת קושי, סוג ושאלות שעוד לא פתרת — עם ערבוב אקראי.</p><span class="go">לתרגול המלא ←</span></a>
+ </div>
+ <div class="how"><div class="reveal"><b><i>1</i>קרא את הסיכום</b>שורה תחתונה + נוסחה; "הסבר מפורט" נפתח במקום.</div><div class="reveal"><b><i>2</i>ראה את זה זז</b>דוגמאות, סרטוני 3Blue1Brown וקמפוס IL, ומעבדות — גרור וקטורים ושחק עם המטריצה.</div><div class="reveal"><b><i>3</i>תרגל עד המבחן</b>אמריקאיות עם בדיקה מיידית + פתוחות עם רמז, פתרון וסימון עצמי. ההתקדמות נשמרת.</div></div>
+ <div class="sec-title reveal"><h2>13 השבועות — בחר נושא</h2></div>
+ <div class="tgrid">${TOPICS.map(t=>`<button class="tcard reveal" data-nav="${t.id}" style="--tc:${t.acc}"><span class="wk">שבוע ${String(t.week).padStart(2,'0')}</span><h3>${t.title}</h3><p>${t.intro}</p><span class="meta"><span>${t.cards.length} כרטיסים</span><span>${t.qs.length} תרגילים</span>${t.lab?'<span>מעבדה 🧪</span>':''}<span>${solved(t)}/${t.qs.length} הושלמו</span></span><span class="pbar"><i style="width:${Math.round(solved(t)/t.qs.length*100)}%"></i></span></button>`).join('')}</div>
+ <div class="srcbox reveal"><h3>מקורות החומר</h3><ul>
+ <li>"מבוא לאלגברה ליניארית" — אמנון יקותיאלי (אוניברסיטת בן־גוריון); "אלגברה ליניארית" — ד"ר יונתן שלח וד"ר נדב מאיר (2026).</li>
+ <li>סילבוס 13 השבועות של הקורס.</li>
+ <li>וידאו: <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">3Blue1Brown</a>, <a href="https://campus.gov.il/" target="_blank" rel="noopener">קמפוס IL</a>, <a href="https://www.khanacademy.org/math/linear-algebra" target="_blank" rel="noopener">Khan Academy</a>.</li></ul></div>
+ <footer class="site"><span>הסיכומים תמציתיים בכוונה; הוכחות מלאות — בחוברות.</span><span>ההתקדמות נשמרת מקומית בדפדפן 🔒</span></footer>`;
+ typeset($('#view'));observeReveals();updateRing();window.scrollTo({top:0});
+}
+function labHTML(t){
+ if(!t.lab)return'';
+ const titles={t1:'מעבדת וקטורים — חיבור, זווית והטלה',t5:'מעבדת הדטרמיננטה — שטח המקבילית',t10:'מעבדת ההעתקה — איך מטריצה מעוותת את המישור',t11:'מעבדת הע"ו — הכיוונים שלא מסתובבים',t12:'מעבדת המכפלה הפנימית — זווית והטלה',t13:'מעבדת הסימטרית — צירי המתיחה מאונכים'};
+ const subs={t1:'גרור את קצות הווקטורים או השתמש במחוונים — כלל המקבילית, הזווית והמכפלה מתעדכנים חי.',t5:'שנה את עמודות המטריצה וראה את המקבילית נמתחת: השטח = |det|. לחץ "הנפש" לאנימציה.',t10:'הרשת הכתומה = תמונת הרשת. החצים = עמודות המטריצה. נסה סיבוב, גזירה, שיקוף, הטלה.',t11:'הקווים המקווקווים = כיוונים עצמיים (מתיחה פי λ). לסיבוב אין כיוונים כאלה!',t12:'הצל הירוק = ההטלה של u על v. הזווית והמכפלה מתעדכנים בגרירה.',t13:'בחר "סימטרית": שני הכיוונים העצמיים תמיד מאונכים — הלב של המשפט הספקטרלי.'};
+ return `<section class="lab" id="lab-${t.id}"><div class="lab-head"><span class="fl">${IC.flask}</span><h2>${titles[t.id]}</h2></div><p class="sub">${subs[t.id]}</p>
+ <div class="lab-grid"><div class="canvas-wrap"><canvas></canvas><div class="lab-read"></div><div class="lab-hint">גרירה = הזזה · גלגלת = זום · לחיצה כפולה = איפוס מבט</div></div><div class="lab-ctrl"></div></div></section>`;
+}
+function videoHTML(t,v,vi){
+ if(v.yt)return `<button class="vidbtn" data-act="play" data-t="${t.id}" data-v="${vi}"><span class="pl">${IC.play}</span><span>${v.t}<small>${v.src} · לצפייה מוטמעת באתר</small></span></button>`;
+ return `<a class="vidbtn" href="${v.url}" target="_blank" rel="noopener noreferrer"><span class="pl">${IC.ext}</span><span>${v.t}<small>${v.src} · נפתח בלשונית חדשה</small></span></a>`;
+}
+function renderTopic(id){
+ const t=TOPICS.find(x=>x.id===id);if(!t){renderHome();return}
+ if(labDestroy){labDestroy();labDestroy=null}
+ curView='topic';curTopic=t;applyName();
+ const idx=TOPICS.indexOf(t),prev=TOPICS[idx-1],next=TOPICS[idx+1],d=solved(t);
+ $('#view').innerHTML=`
+ <header class="thead reveal" data-week="${String(t.week).padStart(2,'0')}" style="--acc:${t.acc};--acc-soft:${t.acc}22">
+ <div class="crumb"><a href="#/">דף הבית</a> ‹ שבוע ${t.week} ‹ <span>${t.title}</span></div>
+ <h1><em>שבוע ${t.week}.</em> ${t.full}</h1><p class="intro">${t.intro}</p>
+ <div class="tmeta"><span><b>${t.cards.length}</b> כרטיסי סיכום</span><span><b>${t.qs.length}</b> תרגילים</span><span><b>${t.cards.reduce((s,c)=>s+c.ex.length,0)}</b> דוגמאות</span><span><b>${t.videos.length}</b> סרטונים</span>${t.lab?'<span>🧪 מעבדה</span>':''}</div>
+ <div class="tprog"><span>התקדמות:</span><span class="bar"><i id="tbar" style="width:${Math.round(d/t.qs.length*100)}%"></i></span><span id="tcount">${d}/${t.qs.length}</span></div></header>
+ <div class="toolbar" style="--acc:${t.acc};--acc-soft:${t.acc}22">
+ ${['all','def','thm','form','alg','prop'].map(f=>`<button class="chip ${filter===f?'on':''}" data-filter="${f}">${f==='all'?'הכל':TY[f][0]+'ים'}</button>`).join('')}
+ <span class="sp"></span>
+ <button class="tool-btn" data-act="expand">הרחב הכל</button><button class="tool-btn" data-act="collapse">כווץ הכל</button>
+ <button class="tool-btn ${summaryMode?'on':''}" data-act="summary">${IC.eye} סיכום מהיר</button>
+ <button class="tool-btn" data-act="print" data-kind="topic">${IC.print} הדפסה</button>
+ <button class="tool-btn dl" data-act="download" data-kind="topic">${IC.dl} הורדה</button></div>
+ <div id="cards" class="${summaryMode?'summary-mode':''}">${t.cards.map((c,i)=>cardHTML(t,c,i)).join('')}</div>
+ ${labHTML(t)}
+ <section class="reveal" style="--acc:${t.acc}"><div class="sec-title"><h2>🎬 סרטוני השבוע</h2></div>
+ <div class="vidrow">${t.videos.map((v,vi)=>videoHTML(t,v,vi)).join('')}</div></section>
+ <section class="qsec" style="--acc:${t.acc};--acc-soft:${t.acc}22">
+ <div class="qsec-head"><h2>✍️ תרגול מדורג</h2><span class="cnt">${t.qs.length} שאלות · מבסיסי ועד מבחן</span></div>
+ <p class="legend">סולם קושי עולה: <span class="lvl lvl1">בסיסי</span> → <span class="lvl lvl5">רמת מבחן</span>. לכל שאלה רמז ופתרון מלא. אמריקאיות: בחרו ולחצו "בדוק". פתוחות: כתבו טיוטה, השוו וסמנו.</p>
+ ${t.qs.map((q,i)=>qHTML(t,q,i,false)).join('')}</section>
+ <nav class="tnav">
+ ${prev?`<a href="#/t/${prev.id}" style="--acc:${prev.acc}"><small>← השבוע הקודם</small><b>${prev.week}. ${prev.title}</b></a>`:`<a href="#/"><small>← חזרה</small><b>דף הבית</b></a>`}
+ ${next?`<a class="nx" href="#/t/${next.id}" style="--acc:${next.acc}"><small>השבוע הבא →</small><b>${next.week}. ${next.title}</b></a>`:`<a class="nx" href="#/practice"><small>סיימת את הסילבוס! 🎓</small><b>לכל התרגילים</b></a>`}</nav>`;
+ typeset($('#view'));applyFilter();observeReveals();updateRing();if(t.lab)mountLab(t);window.scrollTo({top:0});
+}
+function applyFilter(){document.querySelectorAll('#cards .card').forEach(c=>{c.style.display=(filter==='all'||c.dataset.ty===filter)?'':'none';});}
+function observeReveals(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.reveal,.card,.q').forEach(el=>io.observe(el));}
+function renderPractice(){
+ curView='practice';curTopic=null;if(labDestroy){labDestroy();labDestroy=null}applyName();
+ let list=[];TOPICS.forEach(t=>t.qs.forEach((q,i)=>{
+  if(PF.topic!=='all'&&t.id!==PF.topic)return;
+  if(PF.lvl!=='all'&&q.lvl!==+PF.lvl)return;
+  if(PF.type==='mc'&&!q.mc)return;if(PF.type==='open'&&q.mc)return;
+  const st=progress[t.id+'-'+i];
+  if(PF.status==='unsolved'&&st==='ok')return;if(PF.status==='solved'&&st!=='ok')return;
+  list.push([t,i]);}));
+ let body='';
+ if(PF.sort==='topic'){
+  TOPICS.forEach(t=>{const items=list.filter(x=>x[0]===t);if(!items.length)return;
+   body+=`<div class="ptopic-head" style="--tc:${t.acc}"><span class="nav-num" style="--tc:${t.acc}">${t.week}</span><h2>${t.title}</h2><a href="#/t/${t.id}">לנושא המלא ←</a></div>`+items.map(x=>qHTML(x[0],x[0].qs[x[1]],x[1],false)).join('');});
+ }else{
+  if(PF.sort==='lvl')list.sort((a,b)=>a[0].qs[a[1]].lvl-b[0].qs[b[1]].lvl);
+  if(PF.sort==='rand'){if(!PF.order)PF.order=list.map(x=>x[0].id+'-'+x[1]).sort(()=>Math.random()-.5);
+   const pos={};PF.order.forEach((k,j)=>pos[k]=j);list.sort((a,b)=>(pos[a[0].id+'-'+a[1]]??999)-(pos[b[0].id+'-'+b[1]]??999));}
+  body=list.map(x=>qHTML(x[0],x[0].qs[x[1]],x[1],true)).join('');
+ }
+ if(!list.length)body='<div class="empty">אין שאלות מתאימות לסינון — נסו לשחרר מסנן 🙂</div>';
+ const done=TOPICS.reduce((s,t)=>s+solved(t),0);
+ $('#view').innerHTML=`
+ <header class="thead reveal" data-week="✍" style="--acc:#4ade80;--acc-soft:rgba(74,222,128,.14)">
+ <div class="crumb"><a href="#/">דף הבית</a> ‹ כל התרגילים</div>
+ <h1><em>כל התרגילים.</em> ${TOTALQ} שאלות מכל 13 השבועות</h1>
+ <p class="intro">סננו לפי נושא, רמה, סוג ומצב — או ערבבו הכול. ההתקדמות משותפת עם עמודי הנושאים ונשמרת בדפדפן.</p>
+ <div class="tprog"><span>הושלמו ${done}/${TOTALQ}</span><span class="bar"><i style="width:${Math.round(done/TOTALQ*100)}%;background:linear-gradient(90deg,var(--grn),var(--lime))"></i></span></div></header>
+ <div class="fbar">
+  <span class="fgroup"><label>נושא</label><select class="fsel" id="pf-topic"><option value="all">הכל</option>${TOPICS.map(t=>`<option value="${t.id}" ${PF.topic===t.id?'selected':''}>${t.week}. ${t.title}</option>`).join('')}</select></span>
+  <span class="fgroup"><label>רמה</label><select class="fsel" id="pf-lvl"><option value="all">הכל</option>${[1,2,3,4,5].map(l=>`<option value="${l}" ${PF.lvl==String(l)?'selected':''}>${LV[l]}</option>`).join('')}</select></span>
+  <span class="fgroup"><label>סוג</label><select class="fsel" id="pf-type"><option value="all">הכל</option><option value="mc" ${PF.type==='mc'?'selected':''}>אמריקאית</option><option value="open" ${PF.type==='open'?'selected':''}>פתוחה</option></select></span>
+  <span class="fgroup"><label>מצב</label><select class="fsel" id="pf-status"><option value="all">הכל</option><option value="unsolved" ${PF.status==='unsolved'?'selected':''}>עוד לא הושלמו</option><option value="solved" ${PF.status==='solved'?'selected':''}>הושלמו</option></select></span>
+  <span class="fgroup"><label>סדר</label><select class="fsel" id="pf-sort"><option value="topic" ${PF.sort==='topic'?'selected':''}>לפי נושא</option><option value="lvl" ${PF.sort==='lvl'?'selected':''}>לפי רמה</option><option value="rand" ${PF.sort==='rand'?'selected':''}>אקראי</option></select></span>
+  <button class="tool-btn" data-act="pshuffle">${IC.dice} ערבב</button>
+  <button class="tool-btn" data-act="pclear">נקה סינון</button>
+  <button class="tool-btn" data-act="print" data-kind="practice">${IC.print} הדפסה</button>
+  <button class="tool-btn dl" data-act="download" data-kind="practice">${IC.dl} הורדה</button>
+  <span class="fcount" id="pcount"></span></div>
+ <div id="plist">${body}</div>`;
+ typeset($('#view'));observeReveals();updateRing();window.scrollTo({top:0});
+}
+function renderSheet(){
+ curView='sheet';curTopic=null;if(labDestroy){labDestroy();labDestroy=null}applyName();
+ const secs=TOPICS.map(t=>{
+  const cards=t.cards.map(c=>{if(SF.ty!=='all'&&c.ty!==SF.ty)return'';const ty=TY[c.ty];
+   return `<div class="scard" style="--tc:${t.acc};--acc:${t.acc}"><div class="stop"><span class="badge ${ty[1]}">${ty[0]}</span><b>${rich(c.t)}</b></div>
+   <div class="sbrief">${rich(c.brief)}</div>${c.math?'<div class="mathblock">'+texSpan(c.math,true)+'</div>':''}${c.rows?'<div class="mathblock">'+rowsHTML(c.rows)+'</div>':''}
+   <details class="sdet"><summary>${IC.chev} הסבר מפורט</summary><div class="det-body">${rich(c.det)}</div></details></div>`;}).join('');
+  if(!cards)return'';
+  return `<section class="sheet-sec" id="sh-${t.id}"><div class="sheet-head" style="--tc:${t.acc}"><span class="nav-num" style="--tc:${t.acc}">${t.week}</span><h2>${t.title}</h2><a href="#/t/${t.id}">לנושא המלא ←</a></div><div class="sgrid">${cards}</div></section>`;}).join('');
+ $('#view').innerHTML=`
+ <header class="thead reveal" data-week="∑" style="--acc:#e879f9;--acc-soft:rgba(232,121,249,.14)">
+ <div class="crumb"><a href="#/">דף הבית</a> ‹ דף נוסחאות</div>
+ <h1><em>דף נוסחאות.</em> כל ${TOTALC} ההגדרות, המשפטים והנוסחאות — עמוד אחד</h1>
+ <p class="intro">Cheat sheet מלא של הקורס: כל הכרטיסים מכל 13 השבועות, צפופים ומהירים לסריקה. סננו לפי סוג, כווצו לכותרות+נוסחאות בלבד, וייצאו גרסה בהירה להדפסה.</p></header>
+ <div class="toolbar" style="--acc:#e879f9;--acc-soft:rgba(232,121,249,.14)">
+ ${['all','def','thm','form','alg','prop'].map(f=>`<button class="chip ${SF.ty===f?'on':''}" data-sfilter="${f}">${f==='all'?'הכל':TY[f][0]+'ים'}</button>`).join('')}
+ <span class="sp"></span>
+ <button class="tool-btn ${SF.compact?'on':''}" data-act="compact">${IC.eye} כותרות+נוסחאות בלבד</button>
+ <button class="tool-btn" data-act="expand">הרחב הכל</button><button class="tool-btn" data-act="collapse">כווץ הכל</button>
+ <button class="tool-btn" data-act="print" data-kind="sheet">${IC.print} הדפסה</button>
+ <button class="tool-btn dl" data-act="download" data-kind="sheet">${IC.dl} הורדה</button></div>
+ <div class="jumprow">${TOPICS.map(t=>`<button class="jump" data-jump="sh-${t.id}" style="--tc:${t.acc}" title="${t.title}">${t.week}</button>`).join('')}</div>
+ <div id="sheetbody" class="${SF.compact?'compact':''}">${secs||'<div class="empty">אין כרטיסים מהסוג הזה.</div>'}</div>`;
+ typeset($('#view'));observeReveals();updateRing();window.scrollTo({top:0});
+}
+function setStatus(qid,state){
+ if(state==='ok')progress[qid]='ok';else if(state==='rev'&&progress[qid]!=='ok')progress[qid]='rev';
+ store.set('la1.progress',progress);
+ const el=document.querySelector(`[data-status="${qid}"]`);
+ if(el)el.innerHTML=progress[qid]==='ok'?`<span class="q-status ok">${IC.check} הושלם</span>`:`<span class="q-status rev">${IC.eye} נצפה פתרון</span>`;
+ const qel=document.getElementById('q-'+qid);if(qel)qel.classList.toggle('solved',progress[qid]==='ok');
+ const t=TOPICS.find(x=>qid.startsWith(x.id+'-'));
+ if(t&&curView==='topic'&&curTopic&&curTopic.id===t.id){const d=solved(t);const b=$('#tbar');if(b)b.style.width=Math.round(d/t.qs.length*100)+'%';const c=$('#tcount');if(c)c.textContent=d+'/'+t.qs.length;}
+ updateRing();
+}
+function findQ(qid){const t=TOPICS.find(x=>qid.startsWith(x.id+'-'));return{t,q:t.qs[+qid.split('-')[1]]};}
+function checkMCQ(qid){
+ const{q}=findQ(qid);const wrap=document.querySelector(`.opts[data-q="${qid}"]`);const fb=document.querySelector(`[data-fb="${qid}"]`);
+ const sel=wrap.querySelector('.opt.sel');
+ if(!sel){fb.className='q-fb no';fb.textContent='בחר תשובה תחילה 🙂';return}
+ wrap.querySelectorAll('.opt').forEach(o=>o.classList.remove('bad','good'));
+ if(+sel.dataset.opt===q.ans){sel.classList.add('good');wrap.classList.add('locked');fb.className='q-fb ok';fb.textContent='✓ נכון! כל הכבוד.';setStatus(qid,'ok');toast('תשובה נכונה — נשמרה בהתקדמות');}
+ else{sel.classList.add('bad');fb.className='q-fb no';fb.textContent='✗ לא נכון — נסו שוב או היעזרו ברמז.';setTimeout(()=>sel.classList.remove('bad','sel'),900);}
+}
+function openModal(html){const m=$('#modal');m.innerHTML=html;m.classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){const m=$('#modal');m.classList.remove('open');m.innerHTML='';document.body.style.overflow='';}
+function openVideo(t,vi){const v=t.videos[vi];if(!v||!v.yt)return;
+ openModal(`<div class="modal-box"><div class="modal-head"><b>${v.t}<small>${v.src}</small></b><button class="modal-x" data-act="close-modal">${IC.x}</button></div>
+ <div class="vframe"><iframe src="https://www.youtube.com/embed/${v.yt}?autoplay=1&rel=0" title="${escAttr(v.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+ <div class="modal-foot"><span>אם הסרטון לא נטען בדפדפן זה, ניתן לפתוח אותו ישירות:</span><a class="btn-sec" style="padding:6px 14px;font-size:12.5px" href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener noreferrer">צפייה ביוטיוב ↗</a></div></div>`);}
+function openSources(){openModal(`<div class="modal-box"><div class="modal-head"><b>מקורות וקישורים<small>החומר מבוסס על החוברות והסילבוס של הקורס</small></b><button class="modal-x" data-act="close-modal">${IC.x}</button></div>
+ <div class="modal-body"><p><b>📘 חוברות:</b> "מבוא לאלגברה ליניארית" — אמנון יקותיאלי (בן־גוריון); "אלגברה ליניארית" — ד"ר יונתן שלח וד"ר נדב מאיר (2026).</p>
+ <p><b>🎬 וידאו:</b><br>· <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener noreferrer">3Blue1Brown — Essence of Linear Algebra</a><br>· <a href="https://campus.gov.il/" target="_blank" rel="noopener noreferrer">קמפוס IL</a> — חפשו "אלגברה ליניארית"<br>· <a href="https://www.khanacademy.org/math/linear-algebra" target="_blank" rel="noopener noreferrer">Khan Academy — Linear Algebra</a><br>· <a href="https://www.youtube.com/results?search_query=${encodeURIComponent('אלגברה ליניארית הרצאה')}" target="_blank" rel="noopener noreferrer">הרצאות בעברית ב־YouTube</a></p>
+ <p style="color:var(--mut);font-size:12.5px">המעבדות הוויזואליות נבנו במיוחד לאתר — כל החישובים מתבצעים בזמן אמת.</p></div></div>`);}
+function openReset(){openModal(`<div class="modal-box small"><div class="modal-head"><b>איפוס התקדמות<small>הפעולה תמחק סימוני שאלות וטיוטות</small></b><button class="modal-x" data-act="close-modal">${IC.x}</button></div>
+ <div class="modal-body">לאפס את כל ההתקדמות (${TOPICS.reduce((s,t)=>s+solved(t),0)} שאלות שהושלמו) ואת כל טיוטות הפתרון? אי אפשר לשחזר.</div>
+ <div class="modal-btns"><button class="btn-danger" data-act="reset-yes">כן, אפס הכול</button><button class="btn-cancel" data-act="close-modal">ביטול</button></div></div>`);}
+function expCard(t,c){const ty=TY[c.ty];
+ return `<div class="ecard" style="--tc:${t.acc}"><div class="etop"><span class="ebadge">${ty[0]}</span><b>${rich(c.t)}</b></div><p>${rich(c.brief)}</p>${c.math?'<div class="emath">'+texSpan(c.math,true)+'</div>':''}${c.rows?rowsHTML(c.rows):''}<p class="edet">${rich(c.det)}</p>${c.ex.map((e,j)=>`<div class="eex"><b>דוגמה ${j+1}:</b> ${rich(e.q)}<br><span class="esol">פתרון: ${rich(e.s)}</span></div>`).join('')}</div>`;}
+function expQ(t,q,i){return `<div class="eq" style="--tc:${t.acc}"><div class="etop"><b>שאלה ${i+1} · ${LV[q.lvl]} · ${q.mc?'אמריקאית':'פתוחה'}</b><span class="eweek">שבוע ${t.week} · ${t.title}</span></div><p>${rich(q.q)}</p>${q.mc?'<ol class="eopts">'+q.opts.map((o,j)=>`<li class="${j===q.ans?'correct':''}">${rich(o)}${j===q.ans?' ✓':''}</li>`).join('')+'</ol>':''}<p class="ehint"><b>רמז:</b> ${rich(q.hint)}</p><p class="esol2"><b>פתרון מלא:</b> ${rich(q.sol)}</p></div>`;}
+function buildExport(kind){
+ let label='',body='';
+ if(kind==='sheet'){label='דף נוסחאות';body=TOPICS.map(t=>`<h2 style="border-color:${t.acc}">שבוע ${t.week} — ${t.title}</h2>`+t.cards.map(c=>expCard(t,c)).join('')).join('');}
+ else if(kind==='practice'){label='כל התרגילים + פתרונות';body=TOPICS.map(t=>`<h2 style="border-color:${t.acc}">שבוע ${t.week} — ${t.title}</h2>`+t.qs.map((q,i)=>expQ(t,q,i)).join('')).join('');}
+ else{const t=curTopic||TOPICS[0];label=t.title+' — סיכום ותרגילים';body=`<h2 style="border-color:${t.acc}">שבוע ${t.week} — ${t.full}</h2>`+t.cards.map(c=>expCard(t,c)).join('')+'<h2 style="border-color:'+t.acc+'">תרגילים ופתרונות</h2>'+t.qs.map((q,i)=>expQ(t,q,i)).join('');}
+ const tmp=document.createElement('div');tmp.innerHTML=body;typeset(tmp);
+ const title=siteName+' — '+label;
+ const html='<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/assistant@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/index.css"><style>body{font-family:Assistant,sans-serif;color:#111;background:#fff;max-width:900px;margin:0 auto;padding:70px 22px 40px;line-height:1.7;font-size:14px}h1{font-family:Rubik;font-size:24px}h2{font-family:Rubik;font-size:18px;border-right:5px solid;padding-right:10px;margin:26px 0 12px}.mi,.md{direction:ltr;unicode-bidi:isolate;display:inline-block}.md{display:block;overflow-x:auto}.emath{background:#f4f6fa;border:1px solid #dde3ec;border-radius:8px;padding:6px 12px;margin:8px 0}.ecard,.eq{border:1px solid #d5dbe6;border-top:3px solid var(--tc,#f59e0b);border-radius:10px;padding:12px 15px;margin:10px 0;break-inside:avoid}.etop{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ebadge{background:#eef2f8;border-radius:6px;padding:1px 9px;font-size:11px;font-weight:700}.eweek{color:#667;font-size:11px;margin-inline-start:auto}.edet{color:#333}.eex{background:#f7f9fc;border-radius:8px;padding:7px 11px;margin:6px 0;font-size:13px}.esol{color:#0a7a5c}.eopts{margin:6px 0;padding-right:22px}.eopts .correct{color:#0a7a5c;font-weight:700}.ehint{color:#8a6d00;font-size:13px}.esol2{background:#eefaf5;border:1px solid #bfe8d8;border-radius:8px;padding:7px 11px;font-size:13px}.iffrow{display:flex;gap:10px;align-items:center;padding:3px 0}.iffhe{font-weight:700;color:#8a6d00;min-width:100px}.iffsym{color:#c026d3;font-weight:700}#pbar{position:fixed;top:0;right:0;left:0;background:#111;color:#fff;padding:10px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:13px}#pbar button{background:#f59e0b;border:none;border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer}@media print{#pbar{display:none}body{padding:0}}</style></head><body><div id="pbar"><span>'+esc(title)+' · '+new Date().toLocaleDateString('he-IL')+'</span><button onclick="window.print()">🖨 הדפסה / שמירה כ־PDF</button></div><h1>'+esc(title)+'</h1>'+tmp.innerHTML+'</body></html>';
+ return{html,name:'linear-algebra-'+kind+'.html',title};
+}
+function triggerPrintNow(kind){
+ exportDoc=buildExport(kind);
+ try{
+  const w=window.open('','_blank');
+  if(w){
+   w.document.open();
+   w.document.write(exportDoc.html);
+   w.document.close();
+   setTimeout(()=>{try{w.focus();w.print();}catch(e){}},400);
+   return;
+  }
+ }catch(e){}
+ try{
+  window.focus();
+  window.print();
+ }catch(e){
+  openExport(kind,'print');
+ }
+}
+function openExport(kind,auto){
+ exportDoc=buildExport(kind);
+ openModal(`<div class="modal-box"><div class="modal-head"><b>${esc(exportDoc.title)}<small>תצוגה מקדימה ושמירה כקובץ</small></b><button class="modal-x" data-act="close-modal">${IC.x}</button></div>
+ <div class="exp-actions">
+  <button class="btn-main" data-act="exp-print">${IC.print} הדפסה / שמירה כ־PDF</button>
+  <button class="btn-sec" data-act="exp-download">${IC.dl} הורדת קובץ HTML</button>
+  <button class="btn-sec" data-act="exp-copy">${IC.copy} העתקת קוד המסמך</button>
+ </div>
+ <div class="exp-frame"><iframe id="expPreviewFrame" srcdoc="${escAttr(exportDoc.html)}" title="תצוגה מקדימה"></iframe></div></div>`);
+ if(auto==='download')tryDownload();
+}
+function tryPrint(){
+ if(!exportDoc)return;
+ const frame=$('#expPreviewFrame');
+ if(frame&&frame.contentWindow){
+  try{
+   frame.contentWindow.focus();
+   frame.contentWindow.print();
+   return;
+  }catch(e){}
+ }
+ closeModal();
+ setTimeout(()=>window.print(),150);
+}
+function tryDownload(){
+ if(!exportDoc)return;
+ const blob=new Blob([exportDoc.html],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=exportDoc.name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ toast('הקובץ ירד למחשב ✓');
+}
+function tryCopy(){
+ if(!exportDoc)return;
+ const ta=document.createElement('textarea');
+ ta.value=exportDoc.html;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');toast('קוד המסמך הועתק ללוח ✓');}catch(e){toast('לא ניתן להעתיק בדפדפן זה');}
+ ta.remove();
+}
+function toggleFS(){
+ if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return;}
+ const el=document.documentElement;
+ if(el.requestFullscreen){
+  el.requestFullscreen().catch(()=>{
+   document.body.classList.toggle('focus-mode');
+   toast(document.body.classList.contains('focus-mode')?'מצב קריאה מורחב הופעל':'חזרה לתצוגה רגילה');
+  });
+ }else{
+  document.body.classList.toggle('focus-mode');
+ }
+}
+function randomPractice(){
+ const pool=[];TOPICS.forEach(t=>t.qs.forEach((q,i)=>{if(progress[t.id+'-'+i]!=='ok')pool.push([t,i]);}));
+ const src=pool.length?pool:TOPICS.flatMap(t=>t.qs.map((q,i)=>[t,i]));
+ const pick=src[Math.floor(Math.random()*src.length)];
+ gotoEl(pick[0].id,'q-'+pick[0].id+'-'+pick[1]);
+}
+function gotoEl(tid,elId){
+ renderTopic(tid);
+ setTimeout(()=>{const el=document.getElementById(elId);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700);}},80);
+}
+function doSearch(q){
+ const box=$('#results');const s=q.trim().toLowerCase();
+ if(s.length<2){box.classList.remove('open');return;}
+ const hits=[];
+ TOPICS.forEach(t=>{
+  t.cards.forEach((c,i)=>{const txt=plain(c.t+' '+c.brief+' '+c.det).toLowerCase();if(txt.includes(s))hits.push({tid:t.id,el:'c-'+t.id+'-'+i,head:`שבוע ${t.week} · ${TY[c.ty][0]}`,sub:plain(c.t)});});
+  t.qs.forEach((qs,i)=>{const txt=plain(qs.q+' '+qs.sol).toLowerCase();if(txt.includes(s))hits.push({tid:t.id,el:'q-'+t.id+'-'+i,head:`שבוע ${t.week} · שאלה ${i+1}`,sub:plain(qs.q).slice(0,75)+'…'});});
+ });
+ box.innerHTML=hits.length?hits.slice(0,18).map(h=>`<button class="sr-item" data-goto="${h.tid}" data-el="${h.el}"><b>${esc(h.head)}</b><span>${esc(h.sub)}</span></button>`).join(''):'<div class="sr-empty">לא נמצאו תוצאות</div>';
+ box.classList.add('open');
+}
+function mountLab(t){
+ const host=document.getElementById('lab-'+t.id);if(!host)return;
+ const cv=host.querySelector('canvas'),read=host.querySelector('.lab-read'),ctrl=host.querySelector('.lab-ctrl');
+ const ctx=cv.getContext('2d');
+ let panX=0,panY=0,scale=44,drag=null,anim=false,raf=0,phase=0;
+ function resize(){const r=cv.parentElement.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(300,Math.floor(r.width*dpr));cv.height=Math.max(260,Math.floor(r.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
+ resize();window.addEventListener('resize',resize);
+ const toS=(x,y)=>{const w=cv.clientWidth,h=cv.clientHeight;return[w/2+panX+x*scale,h/2+panY-y*scale];};
+ const toW=(sx,sy)=>{const w=cv.clientWidth,h=cv.clientHeight;return[(sx-w/2-panX)/scale,(h/2+panY-sy)/scale];};
+ function grid(){
+  const w=cv.clientWidth,h=cv.clientHeight;ctx.clearRect(0,0,w,h);
+  const [ox,oy]=toS(0,0);
+  ctx.strokeStyle='rgba(56,189,248,.08)';ctx.lineWidth=1;
+  for(let x=ox%scale;x<w;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=oy%scale;y<h;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  ctx.strokeStyle='rgba(233,238,246,.26)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(w,oy);ctx.moveTo(ox,0);ctx.lineTo(ox,h);ctx.stroke();
+ }
+ function arrow(x1,y1,x2,y2,col,w=2.6,dash=[]){
+  const [sx1,sy1]=toS(x1,y1),[sx2,sy2]=toS(x2,y2);
+  ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash);
+  ctx.beginPath();ctx.moveTo(sx1,sy1);ctx.lineTo(sx2,sy2);ctx.stroke();
+  const ang=Math.atan2(sy2-sy1,sx2-sx1),len=Math.hypot(sx2-sx1,sy2-sy1);
+  if(len>8){ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(sx2,sy2);ctx.lineTo(sx2-10*Math.cos(ang-.42),sy2-10*Math.sin(ang-.42));ctx.lineTo(sx2-10*Math.cos(ang+.42),sy2-10*Math.sin(ang+.42));ctx.closePath();ctx.fill();}
+  ctx.restore();
+ }
+ if(t.lab.kind==='vec'){
+  const st={ux:3,uy:1,vx:1,vy:3,sum:true,proj:t.lab.focus==='proj'};
+  ctrl.innerHTML=`
+   <div class="lc-row"><label style="color:#38bdf8">uₓ</label><input type="range" id="s-ux" min="-5" max="5" step="0.5" value="${st.ux}"><output>${st.ux}</output></div>
+   <div class="lc-row"><label style="color:#38bdf8">uᵧ</label><input type="range" id="s-uy" min="-5" max="5" step="0.5" value="${st.uy}"><output>${st.uy}</output></div>
+   <div class="lc-row"><label style="color:#fb923c">vₓ</label><input type="range" id="s-vx" min="-5" max="5" step="0.5" value="${st.vx}"><output>${st.vx}</output></div>
+   <div class="lc-row"><label style="color:#fb923c">vᵧ</label><input type="range" id="s-vy" min="-5" max="5" step="0.5" value="${st.vy}"><output>${st.vy}</output></div>
+   <div class="lc-sep"></div>
+   <div class="lc-toggles"><button class="tgl ${st.sum?'on':''}" style="--tc:#a3e635" id="tg-sum">u + v (מקבילית)</button><button class="tgl ${st.proj?'on':''}" style="--tc:#2dd4bf" id="tg-proj">הטלת u על v</button></div>`;
+  ['ux','uy','vx','vy'].forEach(k=>{const inp=ctrl.querySelector('#s-'+k);inp.oninput=()=>{st[k]=+inp.value;inp.nextElementSibling.textContent=st[k];draw();};});
+  ctrl.querySelector('#tg-sum').onclick=e=>{st.sum=!st.sum;e.target.classList.toggle('on',st.sum);draw();};
+  ctrl.querySelector('#tg-proj').onclick=e=>{st.proj=!st.proj;e.target.classList.toggle('on',st.proj);draw();};
+  function draw(){
+   grid();
+   if(st.sum){arrow(st.ux,st.uy,st.ux+st.vx,st.uy+st.vy,'rgba(163,230,53,.45)',1.6,[5,4]);arrow(st.vx,st.vy,st.ux+st.vx,st.uy+st.vy,'rgba(163,230,53,.45)',1.6,[5,4]);arrow(0,0,st.ux+st.vx,st.uy+st.vy,'#a3e635',2.6);}
+   if(st.proj){const vv=st.vx*st.vx+st.vy*st.vy;if(vv>1e-6){const c=(st.ux*st.vx+st.uy*st.vy)/vv,px=c*st.vx,py=c*st.vy;arrow(0,0,px,py,'#2dd4bf',3);arrow(px,py,st.ux,st.uy,'rgba(45,212,191,.55)',1.5,[4,4]);}}
+   arrow(0,0,st.ux,st.uy,'#38bdf8',3);arrow(0,0,st.vx,st.vy,'#fb923c',3);
+   const dot=st.ux*st.vx+st.uy*st.vy,nu=Math.hypot(st.ux,st.uy),nv=Math.hypot(st.vx,st.vy);
+   const ang=(nu&&nv)?Math.round(Math.acos(Math.max(-1,Math.min(1,dot/(nu*nv))))*180/Math.PI):0;
+   read.innerHTML=`<span>u=(${st.ux},${st.uy}), v=(${st.vx},${st.vy})</span><span>u·v = <b>${dot.toFixed(2)}</b> · θ = <b>${ang}°</b></span>`;
+  }
+  draw();
+  cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();const [wx,wy]=toW(e.clientX-r.left,e.clientY-r.top);if(Math.hypot(wx-st.ux,wy-st.uy)<.55)drag='u';else if(Math.hypot(wx-st.vx,wy-st.vy)<.55)drag='v';else drag={sx:e.clientX-panX,sy:e.clientY-panY};cv.setPointerCapture(e.pointerId);};
+  cv.onpointermove=e=>{if(!drag)return;const r=cv.getBoundingClientRect();if(drag==='u'||drag==='v'){const [wx,wy]=toW(e.clientX-r.left,e.clientY-r.top);const rx=Math.round(wx*2)/2,ry=Math.round(wy*2)/2;st[drag+'x']=rx;st[drag+'y']=ry;ctrl.querySelector('#s-'+drag+'x').value=rx;ctrl.querySelector('#s-'+drag+'x').nextElementSibling.textContent=rx;ctrl.querySelector('#s-'+drag+'y').value=ry;ctrl.querySelector('#s-'+drag+'y').nextElementSibling.textContent=ry;}else{panX=e.clientX-drag.sx;panY=e.clientY-drag.sy;}draw();};
+ }else{
+  const presets={rotate:{a:0,b:-1,c:1,d:0},shear:{a:1,b:1,c:0,d:1},sym:{a:2,b:1,c:1,d:2},reflect:{a:0,b:1,c:1,d:0},proj:{a:1,b:0,c:0,d:0}};
+  const st=Object.assign({a:2,b:1,c:1,d:2},presets[t.lab.preset]||{});
+  ctrl.innerHTML=`
+   <div class="lc-row"><label>פריסט</label><select class="lsel" id="m-pre"><option value="sym">סימטרית (2,1;1,2)</option><option value="rotate">סיבוב 90°</option><option value="shear">גזירה</option><option value="reflect">שיקוף y=x</option><option value="proj">הטלה לציר x</option></select></div>
+   <div class="lc-row"><label style="color:#38bdf8">a₁₁</label><input type="range" id="m-a" min="-3" max="3" step="0.25" value="${st.a}"><output>${st.a}</output></div>
+   <div class="lc-row"><label style="color:#fb923c">a₁₂</label><input type="range" id="m-b" min="-3" max="3" step="0.25" value="${st.b}"><output>${st.b}</output></div>
+   <div class="lc-row"><label style="color:#38bdf8">a₂₁</label><input type="range" id="m-c" min="-3" max="3" step="0.25" value="${st.c}"><output>${st.c}</output></div>
+   <div class="lc-row"><label style="color:#fb923c">a₂₂</label><input type="range" id="m-d" min="-3" max="3" step="0.25" value="${st.d}"><output>${st.d}</output></div>
+   <div class="lc-btns"><button class="lbtn play" id="m-anim">${IC.play} הנפש</button><button class="lbtn" id="m-rst">איפוס</button></div>`;
+  const sel=ctrl.querySelector('#m-pre');if(t.lab.preset)sel.value=t.lab.preset;
+  function syncSliders(){['a','b','c','d'].forEach(k=>{const i=ctrl.querySelector('#m-'+k);i.value=st[k];i.nextElementSibling.textContent=st[k];});}
+  sel.onchange=()=>{Object.assign(st,presets[sel.value]);syncSliders();draw();};
+  ['a','b','c','d'].forEach(k=>{const inp=ctrl.querySelector('#m-'+k);inp.oninput=()=>{st[k]=+inp.value;inp.nextElementSibling.textContent=st[k];draw();};});
+  ctrl.querySelector('#m-rst').onclick=()=>{panX=0;panY=0;scale=44;draw();};
+  ctrl.querySelector('#m-anim').onclick=e=>{anim=!anim;e.target.innerHTML=anim?IC.pause+' עצור':IC.play+' הנפש';if(anim)tick();};
+  function tick(){if(!anim)return;phase+=.025;draw();raf=requestAnimationFrame(tick);}
+  function draw(tMix){
+   const k=anim?(0.5-0.5*Math.cos(phase)):1;
+   const a=1+(st.a-1)*k,b=st.b*k,c=st.c*k,d=1+(st.d-1)*k;
+   grid();
+   ctx.save();ctx.strokeStyle='rgba(251,146,60,.22)';ctx.lineWidth=1;
+   for(let i=-5;i<=5;i++){
+    const [x1,y1]=toS(a*i+b*(-5),c*i+d*(-5)),[x2,y2]=toS(a*i+b*5,c*i+d*5);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    const [x3,y3]=toS(a*(-5)+b*i,c*(-5)+d*i),[x4,y4]=toS(a*5+b*i,c*5+d*i);
+    ctx.beginPath();ctx.moveTo(x3,y3);ctx.lineTo(x4,y4);ctx.stroke();
+   }
+   const [p0x,p0y]=toS(0,0),[p1x,p1y]=toS(a,c),[p2x,p2y]=toS(a+b,c+d),[p3x,p3y]=toS(b,d);
+   ctx.fillStyle='rgba(251,191,36,.16)';ctx.beginPath();ctx.moveTo(p0x,p0y);ctx.lineTo(p1x,p1y);ctx.lineTo(p2x,p2y);ctx.lineTo(p3x,p3y);ctx.closePath();ctx.fill();
+   ctx.restore();
+   const tr=st.a+st.d,det=st.a*st.d-st.b*st.c,disc=tr*tr-4*det;
+   let eigTxt='אין ע"ע ממשיים';
+   if(disc>=0){
+    const l1=(tr+Math.sqrt(disc))/2,l2=(tr-Math.sqrt(disc))/2;
+    eigTxt=`λ₁=${l1.toFixed(2)}, λ₂=${l2.toFixed(2)}`;
+    [l1,l2].forEach((lam,idx)=>{
+     let vx=st.b,vy=lam-st.a;if(Math.hypot(vx,vy)<1e-5){vx=lam-st.d;vy=st.c;}if(Math.hypot(vx,vy)<1e-5){vx=1;vy=0;}
+     const n=Math.hypot(vx,vy);vx/=n;vy/=n;
+     arrow(-4*vx,-4*vy,4*vx,4*vy,idx?'#e879f9':'#4ade80',1.5,[6,5]);
+    });
+   }
+   arrow(0,0,a,c,'#38bdf8',3);arrow(0,0,b,d,'#fb923c',3);
+   read.innerHTML=`<span>det = <b>${det.toFixed(2)}</b> · tr = <b>${tr.toFixed(2)}</b></span><span>${eigTxt}</span>`;
+  }
+  draw();
+  cv.onpointerdown=e=>{drag={sx:e.clientX-panX,sy:e.clientY-panY};cv.setPointerCapture(e.pointerId);};
+  cv.onpointermove=e=>{if(!drag)return;panX=e.clientX-drag.sx;panY=e.clientY-drag.sy;draw();};
+ }
+ cv.onpointerup=()=>{drag=null;};
+ cv.ondblclick=()=>{panX=0;panY=0;scale=44;if(cv.onpointermove)cv.onpointermove({});};
+ cv.onwheel=e=>{e.preventDefault();scale=Math.max(18,Math.min(110,scale*(e.deltaY<0?1.12:.9)));if(cv.onpointermove)cv.onpointermove({});};
+ labDestroy=()=>{anim=false;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);};
+}
+function route(){
+ const h=(location.hash||'').replace(/^#\/?/,'');
+ if(h==='sheet')renderSheet();
+ else if(h==='practice')renderPractice();
+ else if(h.startsWith('t/'))renderTopic(h.slice(2));
+ else renderHome();
+}
+document.addEventListener('click',e=>{
+ const sr=e.target.closest('.sr-item');
+ if(sr){$('#results').classList.remove('open');$('#search').value='';gotoEl(sr.dataset.goto,sr.dataset.el);return;}
+ if(!e.target.closest('.searchwrap'))$('#results').classList.remove('open');
+
+ const navBtn=e.target.closest('[data-nav]');
+ if(navBtn){
+  e.preventDefault();
+  navigateTo(navBtn.dataset.nav);
+  return;
+ }
+
+ const jumpBtn=e.target.closest('[data-jump]');
+ if(jumpBtn){
+  const el=document.getElementById(jumpBtn.dataset.jump);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  return;
+ }
+
+ const filt=e.target.closest('[data-filter]');
+ if(filt){
+  filter=filt.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('on',b===filt));
+  applyFilter();
+  return;
+ }
+
+ const sfilt=e.target.closest('[data-sfilter]');
+ if(sfilt){
+  SF.ty=sfilt.dataset.sfilter;
+  renderSheet();
+  return;
+ }
+
+ const opt=e.target.closest('.opt');
+ if(opt){
+  const wrap=opt.closest('.opts');
+  if(wrap&&!wrap.classList.contains('locked')){
+   wrap.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+   opt.classList.add('sel');
+  }
+  return;
+ }
+
+ const actEl=e.target.closest('[data-act]');
+ if(actEl){
+  const act=actEl.dataset.act,qid=actEl.dataset.q;
+  if(act==='fullscreen')toggleFS();
+  else if(act==='random')randomPractice();
+  else if(act==='sources')openSources();
+  else if(act==='reset')openReset();
+  else if(act==='reset-yes'){
+   progress={};notes={};
+   store.set('la1.progress',progress);store.set('la1.notes',notes);
+   closeModal();buildNav();route();toast('ההתקדמות אופסה');
+  }
+  else if(act==='close-modal')closeModal();
+  else if(act==='play'){
+   const t=TOPICS.find(x=>x.id===actEl.dataset.t);
+   if(t)openVideo(t,+actEl.dataset.v);
+  }
+  else if(act==='expand')document.querySelectorAll('#view details').forEach(d=>d.open=true);
+  else if(act==='collapse')document.querySelectorAll('#view details').forEach(d=>d.open=false);
+  else if(act==='summary'){
+   summaryMode=!summaryMode;
+   actEl.classList.toggle('on',summaryMode);
+   const c=$('#cards');if(c)c.classList.toggle('summary-mode',summaryMode);
+  }
+  else if(act==='compact'){SF.compact=!SF.compact;renderSheet();}
+  else if(act==='print')triggerPrintNow(actEl.dataset.kind||'topic');
+  else if(act==='download')openExport(actEl.dataset.kind||'topic','download');
+  else if(act==='exp-print')tryPrint();
+  else if(act==='exp-download')tryDownload();
+  else if(act==='exp-copy')tryCopy();
+  else if(act==='check'&&qid)checkMCQ(qid);
+  else if(act==='hint'&&qid){
+   const box=document.querySelector(`[data-hint="${qid}"]`);
+   if(box)box.classList.toggle('open');
+  }
+  else if(act==='sol'&&qid){
+   const box=document.querySelector(`[data-sol="${qid}"]`);
+   if(box){box.classList.toggle('open');if(box.classList.contains('open'))setStatus(qid,'rev');}
+  }
+  else if(act==='grade-ok'&&qid){setStatus(qid,'ok');toast('השאלה סומנה כהושלמה ✓');}
+  else if(act==='grade-no'&&qid){setStatus(qid,'rev');toast('השאלה נשמרה לחזרה בהמשך');}
+  else if(act==='pshuffle'){PF.sort='rand';PF.order=null;renderPractice();}
+  else if(act==='pclear'){PF.topic='all';PF.lvl='all';PF.type='all';PF.status='all';PF.sort='topic';PF.order=null;renderPractice();}
+  return;
+ }
+
+ if(e.target.id==='modal')closeModal();
+});
+
+document.addEventListener('change',e=>{
+ if(e.target.id==='pf-topic'){PF.topic=e.target.value;renderPractice();}
+ else if(e.target.id==='pf-lvl'){PF.lvl=e.target.value;renderPractice();}
+ else if(e.target.id==='pf-type'){PF.type=e.target.value;renderPractice();}
+ else if(e.target.id==='pf-status'){PF.status=e.target.value;renderPractice();}
+ else if(e.target.id==='pf-sort'){PF.sort=e.target.value;if(PF.sort==='rand')PF.order=null;renderPractice();}
+});
+
+document.addEventListener('input',e=>{
+ if(e.target.id==='search')doSearch(e.target.value);
+ else if(e.target.matches('textarea[data-note]')){
+  notes[e.target.dataset.note]=e.target.value;
+  store.set('la1.notes',notes);
+ }
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();$('#results').classList.remove('open');}
+});
+
+$('#burger').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+$('#burger').onclick=()=>{$('#side').classList.toggle('open');$('#scrim').classList.toggle('show');};
+$('#scrim').onclick=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('show');};
+window.addEventListener('scroll',()=>$('#totop').classList.toggle('show',window.scrollY>320),{passive:true});
+$('#totop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+window.addEventListener('hashchange',route);
+buildNav();
+route();
+</script>
+</body>
+</html>
